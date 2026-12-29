@@ -5,7 +5,8 @@
   "layout": {
     "skipToContent": "Ale nan kontni prensipal la",
     "menu": "Meni",
-    "language": "Lang"
+    "language": "Lang",
+    "leadersLink": "Pou responsab legliz la"
   },
   "nav": {
     "home": "Akèy",
@@ -31,7 +32,6 @@
     }
   },
   "announcementEditor": {
-    "leadersOnly": "Paj sa a se pou responsab legliz la. Tanpri konekte anvan.",
     "loading": "Ap chaje…",
     "manage": "Anons yo",
     "new": "Nouvo anons",
@@ -64,6 +64,54 @@
       "count": "Ou ka mete jiska 5 mesaj vokal, videyo ak lyen.",
       "instagram": "Sa a se pa lyen yon piblikasyon oswa yon reel Instagram. Tanpri kopye l ankò.",
       "login": "Ou dekonekte. Tanpri konekte epi eseye ankò.",
+      "failed": "Sa pa mache. Tanpri eseye ankò."
+    }
+  },
+  "leaders": {
+    "title": "Paj responsab yo",
+    "hello": "Bonjou, {name}!",
+    "loading": "Ap chaje…",
+    "newAnnouncement": "Ekri yon nouvo anons",
+    "tools": {
+      "announcements": {
+        "title": "Anons yo",
+        "hint": "Gade, modifye oswa efase anons yo."
+      }
+    },
+    "back": "Retounen nan paj responsab yo",
+    "notLeader": "Kont ou a pa gen dwa itilize paj sa a. Mande yon responsab legliz la pou l ede w.",
+    "logOut": "Dekonekte",
+    "loggingOut": "Ap dekonekte…"
+  },
+  "auth": {
+    "logIn": "Konekte",
+    "logInHint": "Paj sa a se pou responsab legliz la.",
+    "loggingIn": "Ap konekte…",
+    "email": "Imèl",
+    "password": "Modpas",
+    "showPassword": "Montre modpas la",
+    "hidePassword": "Kache modpas la",
+    "forgot": "Mwen bliye modpas mwen",
+    "backToLogIn": "Retounen pou w konekte",
+    "forgotTitle": "Ou bliye modpas ou?",
+    "forgotHint": "Ekri imèl ou. N ap voye yon lyen ba ou pou w chwazi yon nouvo modpas.",
+    "sendLink": "Voye lyen an",
+    "sending": "Ap voye…",
+    "sent": "Gade imèl ou. Si imèl sa a gen yon kont, w ap jwenn yon lyen nan kèk minit. Si ou pa wè l, gade nan Spam.",
+    "resetTitle": "Chwazi yon nouvo modpas",
+    "newPassword": "Nouvo modpas",
+    "newPasswordHint": "Mete omwen 8 lèt oswa chif.",
+    "savePassword": "Anrejistre modpas la",
+    "saving": "Ap anrejistre…",
+    "getNewLink": "Mande yon nouvo lyen",
+    "errors": {
+      "email": "Tanpri ekri imèl ou.",
+      "password": "Tanpri ekri modpas ou.",
+      "wrong": "Imèl la oswa modpas la pa bon. Gade yo byen epi eseye ankò.",
+      "short": "Modpas la twò kout. Mete omwen 8 lèt oswa chif.",
+      "weak": "Modpas sa a twò fasil pou devine. Tanpri chwazi yon lòt.",
+      "expired": "Lyen sa a pa bon ankò. Tanpri mande yon nouvo lyen.",
+      "wait": "Ou eseye twòp fwa. Tann kèk minit epi eseye ankò.",
       "failed": "Sa pa mache. Tanpri eseye ankò."
     }
   },
