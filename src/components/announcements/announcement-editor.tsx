@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type SubmitEvent } from "react";
+import { errorStyle, inputStyle, labelStyle } from "@/components/form-styles";
+import { Icon } from "@/components/icon";
 import { Link } from "@/i18n/navigation";
 import { languageNames, routing, type Locale } from "@/i18n/routing";
 import type { AnnouncementText, AnnouncementTexts } from "@/lib/announcement-text";
@@ -22,9 +24,6 @@ type Props = {
 
 type Draft = { texts: Record<Locale, AnnouncementText>; instagram: string };
 type Problem = { field: string; message: "title" | "file" | "size" | "count" | "instagram" | "login" | "failed" };
-
-const inputStyle =
-  "mt-1 block w-full rounded-lg border-2 border-line bg-white p-3 text-lg aria-invalid:border-red-800";
 
 /** The form for writing or changing an announcement. */
 export function AnnouncementEditor(props: Props) {
@@ -127,8 +126,9 @@ function EditorForm({ announcement }: Props) {
 
   if (status === "done") {
     return (
-      <div className="mt-6 rounded-lg bg-brand-soft p-6">
-        <p role="status" className="text-2xl font-bold">
+      <div className="max-w-2xl rounded-xl bg-brand-soft p-6 sm:p-8">
+        <p role="status" className="flex items-start gap-3 font-display text-3xl leading-tight font-bold">
+          <Icon name="check" className="size-9 text-brand" />
           {t("done")}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -148,19 +148,22 @@ function EditorForm({ announcement }: Props) {
     problem?.field === field ? { "aria-invalid": true, "aria-describedby": idFor(`${field}-error`) } : {};
   const errorFor = (field: string) =>
     problem?.field === field && (
-      <p id={idFor(`${field}-error`)} role="alert" className="mt-2 font-bold text-red-800">
+      <p id={idFor(`${field}-error`)} role="alert" className={`mt-3 ${errorStyle}`}>
         {t(`errors.${problem.message}`)}
       </p>
     );
 
   return (
-    <form onSubmit={save} noValidate className="mt-4 max-w-2xl space-y-8">
-      <fieldset disabled={status === "saving"} className="space-y-8">
-        <p className="text-lg">{t("languageHint")}</p>
+    <form onSubmit={save} noValidate className="max-w-2xl space-y-10">
+      <fieldset disabled={status === "saving"} className="space-y-10">
+        <p className="text-xl">{t("languageHint")}</p>
         {routing.locales.map((locale) => (
-          <fieldset key={locale} className="rounded-lg border-2 border-line p-4">
-            <legend className="px-2 text-2xl font-bold text-brand">{languageNames[locale]}</legend>
-            <label htmlFor={idFor(`title-${locale}`)} className="font-bold">
+          <fieldset key={locale} className="rounded-xl bg-brand-soft p-5 sm:p-8">
+            <legend className="sr-only">{languageNames[locale]}</legend>
+            <p aria-hidden="true" className="mb-4 font-display text-3xl leading-tight font-bold text-brand">
+              {languageNames[locale]}
+            </p>
+            <label htmlFor={idFor(`title-${locale}`)} className={labelStyle}>
               {t("title")}
             </label>
             <input
@@ -173,7 +176,7 @@ function EditorForm({ announcement }: Props) {
               {...errorProps(`title-${locale}`)}
             />
             {errorFor(`title-${locale}`)}
-            <label htmlFor={idFor(`body-${locale}`)} className="mt-4 block font-bold">
+            <label htmlFor={idFor(`body-${locale}`)} className={`mt-5 ${labelStyle}`}>
               {t("message")}
             </label>
             <textarea
@@ -189,11 +192,11 @@ function EditorForm({ announcement }: Props) {
         ))}
 
         <section>
-          <h2 className="text-2xl font-bold">{t("media")}</h2>
-          <p className="mt-1">{t("mediaHint")}</p>
+          <h2 className="text-3xl leading-tight font-bold">{t("media")}</h2>
+          <p className="mt-2 text-lg">{t("mediaHint")}</p>
           <ul className="mt-4 space-y-4">
             {savedMedia.map((item) => (
-              <li key={item.url} className="rounded-lg border-2 border-line p-4">
+              <li key={item.url} className="rounded-xl border-2 border-line p-4">
                 <MediaPlayer kind={item.input.kind} url={item.url} />
                 <button
                   type="button"
@@ -205,8 +208,8 @@ function EditorForm({ announcement }: Props) {
               </li>
             ))}
             {files.map((file, index) => (
-              <li key={index} className="rounded-lg border-2 border-line p-4">
-                <p className="wrap-anywhere">{file.name}</p>
+              <li key={index} className="rounded-xl border-2 border-line p-4">
+                <p className="text-lg font-bold wrap-anywhere">{file.name}</p>
                 <button
                   type="button"
                   className={`${secondaryButton} mt-3`}
@@ -223,16 +226,17 @@ function EditorForm({ announcement }: Props) {
             htmlFor={idFor("file")}
             className={`${secondaryButton} mt-4 w-full peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-brand sm:w-auto`}
           >
+            <Icon name="attach" />
             {t("chooseFile")}
           </label>
           {errorFor("file")}
         </section>
 
         <div>
-          <label htmlFor={idFor("instagram")} className="text-2xl font-bold">
+          <label htmlFor={idFor("instagram")} className="font-display text-3xl leading-tight font-bold">
             {t("instagram")}
           </label>
-          <p className="mt-1">{t("instagramHint")}</p>
+          <p className="mt-2 text-lg">{t("instagramHint")}</p>
           <input
             id={idFor("instagram")}
             type="url"
@@ -246,9 +250,9 @@ function EditorForm({ announcement }: Props) {
         </div>
       </fieldset>
 
-      <div>
+      <div className="border-t border-line pt-8">
         <div className="flex flex-col gap-3 sm:flex-row">
-          <button id={idFor("save")} type="submit" disabled={status === "saving"} className={`${primaryButton} text-xl disabled:opacity-60`}>
+          <button id={idFor("save")} type="submit" disabled={status === "saving"} className={`${primaryButton} text-xl`}>
             {announcement ? t("save") : t("publish")}
           </button>
           <Link href={LIST_PAGE} onClick={() => sessionStorage.removeItem(draftKey)} className={secondaryButton}>

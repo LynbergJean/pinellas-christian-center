@@ -11,7 +11,7 @@ export function ResetPasswordForm({ tokenHash }: { tokenHash: string }) {
   const [state, action, isPending] = useActionState(resetPassword.bind(null, useLocale(), tokenHash), {});
   if (state.error === "expired") return <LinkExpired />;
   return (
-    <form action={action} noValidate className="mt-6 max-w-md space-y-6">
+    <form action={action} noValidate className="space-y-6">
       <PasswordField isNew />
       <SubmitArea state={state} isPending={isPending} label={t("savePassword")} pendingLabel={t("saving")} />
     </form>

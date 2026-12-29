@@ -1,18 +1,18 @@
 import { useTranslations } from "next-intl";
 import { Suspense, useId } from "react";
-import { AnnouncementList } from "./announcement-list";
+import { NewestAnnouncements } from "./announcement-list";
 
 /** The home page's announcements section. */
 export function LatestAnnouncements() {
   const t = useTranslations("announcements");
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} className="mt-8">
-      <h2 id={titleId} className="text-2xl font-bold">
+    <section aria-labelledby={titleId} className="py-12 sm:py-16">
+      <h2 id={titleId} className="mb-6 text-4xl leading-tight font-bold sm:mb-8 sm:text-5xl">
         {t("title")}
       </h2>
-      <Suspense fallback={<p className="mt-4">{t("loading")}</p>}>
-        <AnnouncementList heading="h3" limit={3} />
+      <Suspense fallback={<p className="text-xl">{t("loading")}</p>}>
+        <NewestAnnouncements />
       </Suspense>
     </section>
   );

@@ -1,27 +1,99 @@
 @import "tailwindcss";
 
 /*
- * The site's colors. Change one here and it changes everywhere.
- * Use them as Tailwind classes: bg-brand, text-ink, border-line.
+ * The site's colors. Change one here and it changes everywhere, including the
+ * drawn wall. Use them as Tailwind classes: bg-brand, text-ink, border-line.
+ *
+ * White text goes on brand, brand-dark, guava-deep and danger.
+ * Dark text (text-ink) goes on white, brand-soft, guava-soft, sun and guava.
  */
 @theme {
-  --color-brand: #17406d;
-  --color-brand-soft: #e6eef7;
-  --color-ink: #1c232b;
-  --color-line: #c3ced9;
+  --color-brand: #21409a;
+  --color-brand-dark: #172d73;
+  --color-brand-soft: #e9eefb;
+  --color-guava: #ee7061;
+  --color-guava-deep: #ad3630;
+  --color-guava-soft: #ffece7;
+  --color-sun: #ffcd4a;
+  --color-sun-dark: #f5b81f;
+  --color-ink: #161d3f;
+  --color-ink-soft: #4b5478;
+  --color-line: #cfd5e6;
+  --color-danger: #a3182b;
+  --color-danger-soft: #fdecee;
 }
 
 @theme inline {
   --font-sans: var(--font-atkinson);
+  --font-display: var(--font-gabarito), var(--font-atkinson);
 }
 
-/* Makes all text and spacing 20% bigger than usual, for easier reading. */
-html {
-  font-size: 120%;
+@layer base {
+  /* Makes all text and spacing 20% bigger than usual, for easier reading. */
+  html {
+    font-size: 120%;
+    color-scheme: light;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* A clear outline for people who move around with a keyboard. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-sun);
+  }
 }
 
-/* A clear outline for people who move around with a keyboard. */
-:focus-visible {
-  outline: 3px solid var(--color-brand);
-  outline-offset: 3px;
+@layer components {
+  /*
+   * The page is a column down the middle. Anything directly inside it lines up
+   * with that column. Add "band" to make something reach both screen edges
+   * while its contents stay lined up. "band-top" joins it to the header, and
+   * "band-end" joins it to the footer.
+   */
+  .page {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(1rem, 1fr) [content-start] minmax(0, 60rem)
+      [content-end] minmax(1rem, 1fr) [full-end];
+    align-content: start;
+    padding-block: 2.5rem 4rem;
+  }
+  .page > * {
+    grid-column: content;
+  }
+  .page > .band {
+    grid-column: full;
+  }
+  .band,
+  .gutter {
+    padding-inline: max(1rem, calc((100% - 60rem) / 2));
+  }
+  .band-top {
+    margin-top: -2.5rem;
+  }
+  .band-end {
+    margin-bottom: -4rem;
+  }
+}
+
+/* The cross in the home page's wall fills with light once, as the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .wall-light {
+    animation: wall-light 1.4s ease-out;
+  }
+  @keyframes wall-light {
+    from {
+      opacity: 0;
+    }
+  }
 }

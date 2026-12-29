@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { Icon } from "@/components/icon";
 import { useRouter } from "@/i18n/navigation";
 import { dangerButton, secondaryButton } from "./button-styles";
 
@@ -31,13 +32,14 @@ export function DeleteAnnouncement({ id, title }: { id: string; title: string })
         className={secondaryButton}
         onClick={() => setIsAsking(true)}
       >
+        <Icon name="trash" />
         {t("delete")}
       </button>
     );
   }
   return (
-    <div role="group" aria-label={title} className="w-full rounded-lg bg-red-50 p-4">
-      <p className="font-bold">{t("confirmDelete")}</p>
+    <div role="group" aria-label={title} className="w-full rounded-lg bg-danger-soft p-5">
+      <p className="text-lg font-bold">{t("confirmDelete")}</p>
       <div className="mt-3 flex flex-wrap gap-3">
         {/* Focus lands on the safe choice. */}
         <button autoFocus type="button" className={secondaryButton} disabled={isDeleting} onClick={() => setIsAsking(false)}>
@@ -48,7 +50,7 @@ export function DeleteAnnouncement({ id, title }: { id: string; title: string })
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-3 font-bold text-red-800">
+        <p role="alert" className="mt-3 font-bold text-danger">
           {t(`errors.${error}`)}
         </p>
       )}

@@ -10,7 +10,7 @@ export function ForgotPasswordForm() {
   const t = useTranslations("auth");
   const [state, action, isPending] = useActionState(sendPasswordLink, {});
   return (
-    <form action={action} noValidate className="mt-6 max-w-md space-y-6">
+    <form action={action} noValidate className="space-y-6">
       <EmailField />
       <SubmitArea state={state} isPending={isPending} label={t("sendLink")} pendingLabel={t("sending")} />
       <div role="status">
@@ -18,7 +18,7 @@ export function ForgotPasswordForm() {
           <p className="rounded-lg bg-brand-soft p-4 text-lg font-bold">{t("sent")}</p>
         )}
       </div>
-      <Link href="/login" className="flex min-h-12 items-center justify-center text-lg font-bold text-brand underline">
+      <Link href="/login" className="flex min-h-12 items-center justify-center text-lg font-bold text-brand underline underline-offset-4">
         {t("backToLogIn")}
       </Link>
     </form>

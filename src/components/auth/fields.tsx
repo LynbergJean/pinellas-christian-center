@@ -3,9 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useId, useLayoutEffect, useState } from "react";
 import { primaryButton } from "@/components/announcements/button-styles";
+import { errorStyle, inputStyle, labelStyle } from "@/components/form-styles";
 import type { AuthState } from "@/lib/auth-actions";
-
-const inputStyle = "mt-1 block min-h-14 w-full rounded-lg border-2 border-line bg-white p-3 text-lg";
 
 export function EmailField() {
   const t = useTranslations("auth");
@@ -13,7 +12,7 @@ export function EmailField() {
   const [email, setEmail] = useState(""); // keeps what they typed after a mistake
   return (
     <div>
-      <label htmlFor={id} className="text-lg font-bold">
+      <label htmlFor={id} className={labelStyle}>
         {t("email")}
       </label>
       <input
@@ -47,10 +46,10 @@ export function PasswordField({ isNew = false }: { isNew?: boolean }) {
 
   return (
     <div>
-      <label htmlFor={id} className="text-lg font-bold">
+      <label htmlFor={id} className={labelStyle}>
         {t(isNew ? "newPassword" : "password")}
       </label>
-      {isNew && <p id={`${id}-hint`}>{t("newPasswordHint")}</p>}
+      {isNew && <p id={`${id}-hint`} className="text-ink-soft">{t("newPasswordHint")}</p>}
       <input
         id={id}
         name="password"
@@ -67,7 +66,7 @@ export function PasswordField({ isNew = false }: { isNew?: boolean }) {
       <button
         type="button"
         onClick={() => setIsShown(!isShown)}
-        className="min-h-12 cursor-pointer font-bold text-brand underline"
+        className="mt-1 min-h-12 cursor-pointer text-lg font-bold text-brand underline underline-offset-4"
       >
         {t(isShown ? "hidePassword" : "showPassword")}
       </button>
@@ -91,11 +90,11 @@ export function SubmitArea({
   return (
     <div className="space-y-4">
       {state.error && !isPending && (
-        <p role="alert" className="rounded-lg bg-red-50 p-4 text-lg font-bold text-red-800">
+        <p role="alert" className={errorStyle}>
           {t(state.error)}
         </p>
       )}
-      <button type="submit" disabled={isPending} className={`${primaryButton} w-full text-xl disabled:opacity-60`}>
+      <button type="submit" disabled={isPending} className={`${primaryButton} w-full text-xl`}>
         {isPending ? pendingLabel : label}
       </button>
     </div>

@@ -1,17 +1,53 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CHURCH_NAME } from "@/lib/church";
+import { CHURCH_NAME, churchInfo, directionsUrl, phoneUrl } from "@/lib/church";
+import { menuTabs } from "./menu-list";
+
+const linkStyle = "inline-flex min-h-12 items-center underline-offset-4 hover:underline";
 
 export function SiteFooter() {
-  const t = useTranslations("layout");
+  const t = useTranslations();
+  const { address, phone } = churchInfo;
   return (
-    <footer className="bg-brand text-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 px-4 py-4">
-        <p className="py-2 font-bold">{CHURCH_NAME}</p>
+    <footer className="on-dark bg-brand-dark text-white">
+      <div className="gutter grid gap-x-12 gap-y-6 py-10 md:grid-cols-[1fr_auto]">
+        <div>
+          <p className="font-display text-2xl leading-tight font-bold">{CHURCH_NAME}</p>
+          {address && (
+            <p className="mt-2">
+              <a href={directionsUrl(address)} className={linkStyle}>
+                {address}
+              </a>
+            </p>
+          )}
+          {phone && (
+            <p>
+              <a href={phoneUrl(phone)} className={linkStyle}>
+                {phone}
+              </a>
+            </p>
+          )}
+        </div>
+        <ul className="grid grid-cols-2 gap-x-10 md:grid-flow-col md:grid-cols-none md:grid-rows-3">
+          {menuTabs.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} className={linkStyle}>
+                {t(`nav.${label}`)}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/announcements" className={linkStyle}>
+              {t("announcements.title")}
+            </Link>
+          </li>
+        </ul>
         {/* Asks people to log in if they haven't yet. */}
-        <Link href="/admin" className="inline-flex min-h-12 items-center underline focus-visible:outline-white">
-          {t("leadersLink")}
-        </Link>
+        <p className="border-t border-white/25 pt-4 md:col-span-2">
+          <Link href="/admin" className={linkStyle}>
+            {t("layout.leadersLink")}
+          </Link>
+        </p>
       </div>
     </footer>
   );

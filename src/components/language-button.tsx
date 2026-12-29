@@ -12,7 +12,7 @@ export function LanguageButton() {
 
   return (
     <nav aria-label={t("language")}>
-      <ul className="flex overflow-hidden rounded-lg border-2 border-brand">
+      <ul className="-mx-3 flex flex-wrap">
         {routing.locales.map((locale) => (
           <li key={locale}>
             <Link
@@ -21,7 +21,7 @@ export function LanguageButton() {
               lang={locale}
               hrefLang={locale}
               aria-current={locale === current ? "true" : undefined}
-              className="flex min-h-12 items-center px-4 font-bold text-brand -outline-offset-4 hover:underline aria-[current=true]:bg-brand aria-[current=true]:text-white aria-[current=true]:outline-white"
+              className="flex min-h-12 items-center border-b-4 border-transparent px-3 pt-1 -outline-offset-4 hover:border-white/50 aria-[current=true]:border-sun aria-[current=true]:font-bold"
             >
               {languageNames[locale]}
             </Link>

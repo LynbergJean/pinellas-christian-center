@@ -5,14 +5,19 @@ import { MenuTabs } from "./menu-tabs";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4">
-        <Link href="/" className="text-2xl leading-tight font-bold text-brand">
-          {CHURCH_NAME}
-        </Link>
+    <header>
+      <div className="gutter on-dark flex justify-end bg-brand-dark text-white">
         <LanguageButton />
       </div>
-      <MenuTabs />
+      <div className="gutter flex flex-wrap items-center justify-between gap-x-4 bg-white py-3">
+        <Link
+          href="/"
+          className="flex min-h-12 min-w-0 flex-1 basis-24 items-center font-display text-[clamp(1rem,5.2vw,1.25rem)] leading-tight font-bold text-brand sm:text-2xl"
+        >
+          {CHURCH_NAME}
+        </Link>
+        <MenuTabs />
+      </div>
     </header>
   );
 }

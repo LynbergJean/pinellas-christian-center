@@ -4,28 +4,43 @@ import type { Announcement } from "@/lib/announcements";
 import { formatDate } from "@/lib/format-date";
 import { MediaPlayer } from "./media-player";
 
-/** One announcement, in the reader's language when the pastor wrote it in that language. */
+/**
+ * One announcement, in the reader's language when the pastor wrote it in that
+ * language. "featured" gives it a colored panel and bigger words.
+ */
 export function AnnouncementCard({
   announcement,
   heading: Heading,
+  featured = false,
 }: {
   announcement: Announcement;
   heading: "h2" | "h3";
+  featured?: boolean;
 }) {
   const t = useTranslations("announcements");
   const locale = useLocale();
   const text = textFor(announcement, locale);
 
   return (
-    <article className="rounded-lg border-2 border-line p-4 sm:p-6">
-      <p>{formatDate(announcement.created_at, locale)}</p>
+    <article className={featured ? "h-full rounded-xl bg-guava-soft p-5 sm:p-8" : ""}>
+      <p className={featured ? "font-bold text-guava-deep" : "text-ink-soft"}>
+        {formatDate(announcement.created_at, locale)}
+      </p>
       <div lang={text.language}>
-        <Heading className="mt-1 text-xl leading-tight font-bold wrap-anywhere">{text.title}</Heading>
-        {text.body && <p className="mt-3 text-lg whitespace-pre-line wrap-anywhere">{text.body}</p>}
+        <Heading
+          className={`mt-1 leading-tight font-bold wrap-anywhere ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+        >
+          {text.title}
+        </Heading>
+        {text.body && (
+          <p className={`max-w-prose whitespace-pre-line wrap-anywhere ${featured ? "mt-4 text-xl" : "mt-2 text-lg"}`}>
+            {text.body}
+          </p>
+        )}
       </div>
-      {text.language !== locale && <p className="mt-3 italic">{t(`onlyIn.${text.language}`)}</p>}
+      {text.language !== locale && <p className="mt-3 text-ink-soft">{t(`onlyIn.${text.language}`)}</p>}
       {announcement.media.map(({ id, kind, url }) => (
-        <div key={id} className="mt-4">
+        <div key={id} className="mt-5 max-w-2xl">
           {url && <MediaPlayer kind={kind} url={url} />}
         </div>
       ))}

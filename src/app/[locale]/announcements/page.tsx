@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { AnnouncementList } from "@/components/announcements/announcement-list";
+import { PageHeader } from "@/components/page-header";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("announcements");
@@ -13,9 +14,9 @@ export default function AnnouncementsPage() {
   const t = useTranslations("announcements");
   return (
     <>
-      <h1 className="text-3xl font-bold">{t("title")}</h1>
-      <Suspense fallback={<p className="mt-4">{t("loading")}</p>}>
-        <AnnouncementList heading="h2" />
+      <PageHeader title={t("title")} />
+      <Suspense fallback={<p className="text-xl">{t("loading")}</p>}>
+        <AnnouncementList />
       </Suspense>
     </>
   );
