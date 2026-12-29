@@ -2,7 +2,7 @@
 
 The church's announcements website. Anyone can read announcements. Leaders post them, with videos and voice notes if they like. Members can make an account, join groups, and submit posts for approval.
 
-This is the backend skeleton: the database, permissions, and API work, and the pages are still to be built.
+The database, permissions, and API work, and so do the site layout, menu tabs, and language button. The pages themselves are still to be built.
 
 Built with [Next.js](https://nextjs.org/docs), [Supabase](https://supabase.com/docs) (database, logins, file storage), and Vercel for hosting.
 
@@ -56,6 +56,11 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 
 | Path | What it does |
 |---|---|
+| `src/app/[locale]/` | The pages. `layout.tsx` is the frame around all of them |
+| `src/components/` | Header, menu tabs, language button, footer |
+| `src/app/globals.css` | The site's colors and text size |
+| `messages/` | The site's wording, one file per language |
+| `src/i18n/` | Which languages the site has |
 | `supabase/migrations/` | Tables and permission rules. To change the database, add a file with `npx supabase migration new name`. Don't edit one that has been pushed. |
 | `supabase/tests/` | Tests for the permission rules |
 | `src/app/api/announcements/` | List, create, edit, approve, delete |
@@ -63,6 +68,28 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | `src/lib/upload-media.ts` | Uploads a voice note or video from the browser |
 | `src/lib/current-member.ts` | Who is logged in, and their role |
 | `src/lib/supabase/` | `client.ts` for the browser, `server.ts` for the server |
+
+## Pages and languages
+
+Every page's address starts with its language: `/ht/sermons` or `/en/sermons`. First-time visitors get the language their device is set to, or Kreyòl if we don't have it. After that, the site remembers what they pick.
+
+**To build a page,** open its file, such as `src/app/[locale]/sermons/page.tsx`, and replace `<ComingSoon />`.
+
+**To add wording,** don't type it into the page. Put it in both `messages/en.json` and `messages/ht.json`, then use it by name:
+
+```tsx
+const t = await getTranslations("nav"); // in an async server component
+const t = useTranslations("nav");       // in any other component
+t("sermons");                           // "Sermons" or "Predikasyon"
+```
+
+`npm test` fails if one language is missing something.
+
+**To link to a page,** import `Link` from `@/i18n/navigation` and leave the language out: `<Link href="/sermons">`.
+
+**To add a language,** add it to `src/i18n/routing.ts` and make its file in `messages/`.
+
+This covers the site's own wording. What the pastor posts is not translated yet.
 
 ## API
 
