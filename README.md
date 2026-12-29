@@ -2,7 +2,7 @@
 
 The church's announcements website. Anyone can read announcements. Leaders post them, with videos and voice notes if they like. Members can make an account, join groups, and submit posts for approval.
 
-The database, permissions, and API work, and so do the site layout, menu tabs, and language button. The pages themselves are still to be built.
+The database, permissions, API, site layout, and announcements work. The login page and the other tabs are still to be built.
 
 Built with [Next.js](https://nextjs.org/docs), [Supabase](https://supabase.com/docs) (database, logins, file storage), and Vercel for hosting.
 
@@ -36,7 +36,7 @@ cp .env.example .env.local    # then fill in the two values
 npm run dev
 ```
 
-Open http://localhost:3000. You should see "No announcements yet."
+Open http://localhost:3000. You should see "Poko gen anons" or "No announcements yet."
 
 ## Who can do what
 
@@ -58,6 +58,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 |---|---|
 | `src/app/[locale]/` | The pages. `layout.tsx` is the frame around all of them |
 | `src/components/` | Header, menu tabs, language button, footer |
+| `src/components/announcements/` | Showing, writing, and deleting announcements |
 | `src/app/globals.css` | The site's colors and text size |
 | `messages/` | The site's wording, one file per language |
 | `src/i18n/` | Which languages the site has |
@@ -89,7 +90,17 @@ t("sermons");                           // "Sermons" or "Predikasyon"
 
 **To add a language,** add it to `src/i18n/routing.ts` and make its file in `messages/`.
 
-This covers the site's own wording. What the pastor posts is not translated yet.
+This covers the site's own wording. The pastor writes each post in Kreyòl, English, or both. If a post is missing the reader's language, they see the original with a short note.
+
+## Announcement pages
+
+| Page | What it does |
+|---|---|
+| `/` | The 3 newest announcements |
+| `/announcements` | The 50 newest |
+| `/admin/announcements` | For leaders: add, edit, and delete |
+
+**For the dashboard:** link to `/admin/announcements`, or put `<AnnouncementManager />` on the dashboard inside `<LeadersOnly>`. People who aren't logged in as a leader only see a message for now. Once there's a login page, link to it from `src/components/announcements/leaders-only.tsx`.
 
 ## API
 
@@ -104,6 +115,8 @@ This covers the site's own wording. What the pastor posts is not translated yet.
 {
   "title": "Sunday service",
   "body": "Join us at 10.",
+  "language": "en",
+  "translations": { "ht": { "title": "Sèvis dimanch", "body": "Vini a 10 è." } },
   "category": "service",
   "groupId": null,
   "eventAt": "2027-01-03T10:00:00-05:00",
@@ -114,13 +127,15 @@ This covers the site's own wording. What the pastor posts is not translated yet.
 }
 ```
 
+`language` is the language of `title` and `body`, and `translations` holds the others. When editing, `translations` and `media` replace the old lists, so anything you leave out is deleted.
+
 Categories are `general`, `service`, `event`, `birthday`, and `rehearsal`. A `groupId` of `null` means the post is for everyone.
 
 For logging in, call Supabase from the browser: `signUp`, `signInWithPassword`, and `signOut` on `createClient().auth`. Pass the person's name to `signUp` as `options.data.full_name`.
 
 ## Videos and voice notes
 
-**Instagram:** the pastor copies the link to a post or reel and pastes it in. Instagram keeps hosting the video, and we save only the link. It has to be a public post, and stories don't work. To show it, use [Instagram's embed](https://developers.facebook.com/documentation/instagram-platform/oembed).
+**Instagram:** the pastor copies the link to a post or reel and pastes it in. Instagram keeps hosting the video, and we save only the link. It has to be a public post, and stories don't work. It shows on the page with [Instagram's embed](https://developers.facebook.com/documentation/instagram-platform/oembed), or as a link if that can't load.
 
 **WhatsApp:** there's no link to paste, so the voice note is uploaded as a file. On an iPhone: hold the voice note, tap Forward, tap the share button, choose Save to Files, then pick that file on the website. These are `.opus` files, which iPhones can play on the web from [iOS 18.4](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/).
 
