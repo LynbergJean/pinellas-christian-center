@@ -2,7 +2,7 @@
 
 The church's announcements website. Anyone can read announcements. Leaders post them, with videos and voice notes if they like. Members can make an account, join groups, and submit posts for approval.
 
-The database, permissions, API, site layout, announcements, and the leaders' login and dashboard work. Member sign-up and the other tabs are still to be built.
+The database, permissions, API, site layout, announcements, weekly calendar, and the leaders' login and dashboard work. Member sign-up and the other tabs are still to be built.
 
 Built with [Next.js](https://nextjs.org/docs), [Supabase](https://supabase.com/docs) (database, logins, file storage), and Vercel for hosting.
 
@@ -46,6 +46,8 @@ Open http://localhost:3000. You should see "Poko gen anons" or "No announcements
 |---|---|---|---|---|
 | Read published announcements | yes | yes | yes | yes |
 | Submit a post for approval | | yes | | |
+| See the calendar | yes | yes | yes | yes |
+| Add, edit or delete calendar events | | | yes | yes |
 | Publish, approve, edit or delete any post | | | yes | yes |
 | Add videos and voice notes | | | yes | yes |
 | See the member list and change roles | | | | yes |
@@ -63,6 +65,8 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | `src/components/menu-list.ts` | The menu's tabs, in order |
 | `src/components/auth/` | Login, forgotten password, and log out |
 | `src/components/announcements/` | Showing, writing, and deleting announcements |
+| `src/components/calendar/` | Showing, writing, and deleting calendar events |
+| `src/lib/calendar.ts` | Works out the week, in the church's time zone |
 | `src/lib/church.ts` | The church's address, phone, service times, and Zelle. Fill these in before launch |
 | `src/app/globals.css` | The site's colors and text size |
 | `messages/` | The site's wording, one file per language |
@@ -139,6 +143,12 @@ This covers the site's own wording. The pastor writes each post in Kreyòl, Engl
 | `/announcements` | The 50 newest |
 | `/admin/announcements` | For leaders: add, edit, and delete |
 
+## Calendar
+
+The home page shows this week's events, from Sunday through next Sunday. Leaders add, edit, and delete them at `/admin/calendar`.
+
+An event happens every week or one time only. Weekly events show up by themselves until someone deletes them. One-time events leave the leaders' list once their week is over, but stay in the `events` table.
+
 ## Leaders' pages
 
 Leaders get in from the link at the bottom of every page. They stay logged in on that device until they log out.
@@ -150,7 +160,7 @@ Leaders get in from the link at the bottom of every page. They stay logged in on
 | `/reset-password` | Where that link goes, to choose a new password |
 | `/admin` | The dashboard |
 
-**To add something to the dashboard,** such as the calendar:
+**To add something to the dashboard:**
 
 1. Make its page in `src/app/[locale]/admin/`, with its contents inside `<LeadersOnly>`.
 2. Add a line to `tools` in `src/app/[locale]/admin/page.tsx`.

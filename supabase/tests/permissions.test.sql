@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(32);
+select plan(42);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.com', '{"full_name":"Test Admin"}'),
@@ -86,6 +86,25 @@ select lives_ok($$ select set_member_role('00000000-0000-0000-0000-00000000000c'
 select throws_ok($$ select set_member_role('00000000-0000-0000-0000-00000000000a', 'member') $$, '42501', null, 'admin cannot demote themselves');
 delete from announcements;
 select is((select count(*) from announcement_media), 0::bigint, 'deleting a post removes its media rows');
+
+-- Calendar
+select pg_temp.act_as('leader');
+select lives_ok($$ insert into events (title, weekday, start_time) values ('Service', 0, '10:00') $$, 'leader adds a weekly event');
+select lives_ok($$ insert into events (title, event_date, start_time, end_time) values ('Picnic', '2027-01-09', '12:00', '14:00') $$, 'leader adds a one-time event');
+select throws_ok($$ insert into events (title, start_time) values ('No day', '10:00') $$, '23514', null, 'an event needs a day');
+select throws_ok($$ insert into events (title, weekday, event_date, start_time) values ('Both', 0, '2027-01-09', '10:00') $$, '23514', null, 'an event is weekly or one-time, not both');
+select throws_ok($$ insert into events (title, weekday, start_time, end_time) values ('Backwards', 0, '10:00', '09:00') $$, '23514', null, 'an event ends after it starts');
+select pg_temp.act_as('other');
+select throws_ok($$ insert into events (title, weekday, start_time) values ('Sneaky', 0, '10:00') $$, '42501', null, 'member cannot add events');
+update events set title = 'Changed';
+delete from events;
+select pg_temp.act_as('visitor');
+select is((select string_agg(title, ',' order by title) from events), 'Picnic,Service', 'visitors see the calendar, which members cannot change');
+select throws_ok($$ insert into events (title, weekday, start_time) values ('Spam', 0, '10:00') $$, '42501', null, 'visitors cannot add events');
+select throws_ok($$ delete from events $$, '42501', null, 'visitors cannot delete events');
+select pg_temp.act_as('leader');
+delete from events where title = 'Picnic';
+select is((select count(*) from events), 1::bigint, 'leader deletes an event');
 
 select * from finish();
 rollback;

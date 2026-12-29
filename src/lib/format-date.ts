@@ -6,6 +6,13 @@ const KREYOL_MONTHS = [
   "jiyè", "out", "septanm", "oktòb", "novanm", "desanm",
 ];
 
+/** Writes a plain date like "2027-01-03" as "January 3" or "3 janvye". */
+export function formatDay(day: string, locale: Locale): string {
+  const [, month, date] = day.split("-").map(Number);
+  if (locale === "ht") return `${date === 1 ? "1ye" : date} ${KREYOL_MONTHS[month - 1]}`;
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(locale, { month: "long", day: "numeric", timeZone: "UTC" });
+}
+
 /** Writes a date as "December 28, 2026" or "28 desanm 2026", in the church's time zone. */
 export function formatDate(isoDate: string, locale: Locale): string {
   const date = new Date(isoDate);

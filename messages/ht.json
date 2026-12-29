@@ -67,6 +67,59 @@
       "failed": "Sa pa mache. Tanpri eseye ankò."
     }
   },
+  "calendar": {
+    "title": "Semèn sa a",
+    "hint": "Sa k ap fèt soti dimanch rive lòt dimanch.",
+    "loading": "Kalandriye a ap chaje…",
+    "empty": "Poko gen anyen sou kalandriye a semèn sa a.",
+    "error": "Nou pa ka montre kalandriye a kounye a. Tanpri eseye ankò pita.",
+    "today": "Jodi a",
+    "nothing": "Pa gen anyen",
+    "onlyIn": {
+      "ht": "Li ekri an kreyòl sèlman.",
+      "en": "Li ekri an angle sèlman."
+    }
+  },
+  "calendarEditor": {
+    "loading": "Ap chaje…",
+    "manage": "Kalandriye",
+    "new": "Ajoute yon evènman",
+    "editTitle": "Modifye evènman an",
+    "weekly": "Chak semèn",
+    "weeklyEmpty": "Poko gen evènman ki fèt chak semèn.",
+    "once": "Yon sèl fwa",
+    "onceEmpty": "Pa gen evènman yon sèl fwa k ap vini.",
+    "edit": "Modifye",
+    "delete": "Efase",
+    "confirmDelete": "Èske ou vle efase evènman sa a? Ou p ap ka jwenn li ankò.",
+    "confirmDeleteWeekly": "Èske ou vle efase evènman sa a nan tout semèn yo? Ou p ap ka jwenn li ankò.",
+    "when": "Kilè l ap fèt?",
+    "day": "Jou",
+    "date": "Dat",
+    "start": "Li kòmanse a",
+    "end": "Li fini a (si ou vle)",
+    "what": "Kisa l ye?",
+    "languageHint": "Ekri l nan toude lang yo si ou kapab. Ou ka kite youn vid.",
+    "name": "Non evènman an",
+    "details": "Detay (si ou vle)",
+    "detailsHint": "Pa egzanp, ki kote l ap fèt oswa pou ki moun li ye.",
+    "publish": "Mete l sou kalandriye a",
+    "save": "Anrejistre chanjman yo",
+    "cancel": "Anile",
+    "saving": "Ap anrejistre…",
+    "done": "Fini! Li sou kalandriye a.",
+    "seeOnSite": "Gade l sou sit la",
+    "back": "Retounen nan kalandriye a",
+    "errors": {
+      "title": "Tanpri ekri non evènman an.",
+      "date": "Tanpri chwazi dat la.",
+      "past": "Dat sa a pase deja. Tanpri chwazi yon lòt.",
+      "start": "Tanpri chwazi lè li kòmanse.",
+      "end": "Lè li fini an dwe vini apre lè li kòmanse a.",
+      "login": "Ou dekonekte. Tanpri konekte epi eseye ankò.",
+      "failed": "Sa pa mache. Tanpri eseye ankò."
+    }
+  },
   "leaders": {
     "title": "Paj responsab yo",
     "hello": "Bonjou, {name}!",
@@ -82,6 +135,10 @@
       "announcements": {
         "title": "Anons yo",
         "hint": "Gade, modifye oswa efase anons yo."
+      },
+      "calendar": {
+        "title": "Kalandriye",
+        "hint": "Ajoute, modifye oswa efase sa k ap fèt chak semèn."
       }
     },
     "back": "Retounen nan paj responsab yo",

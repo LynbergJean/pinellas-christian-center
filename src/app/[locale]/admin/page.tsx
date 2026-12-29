@@ -11,12 +11,13 @@ import { getCurrentMember } from "@/lib/current-member";
 import { photos } from "@/lib/photos";
 
 /**
- * What the pastor can manage, in order. To add something, such as the
- * calendar, add a line here and its wording under "leaders.tools" in each
+ * What the pastor can manage, in order. To add something,
+ * add a line here and its wording under "leaders.tools" in each
  * messages file. Only list pages that are ready to use.
  */
 const tools = [
   { href: "/admin/announcements", label: "announcements", icon: "announcements" },
+  { href: "/admin/calendar", label: "calendar", icon: "calendar" },
   { href: "/admin/messages", label: "messages", icon: "mail" },
 ] as const;
 
