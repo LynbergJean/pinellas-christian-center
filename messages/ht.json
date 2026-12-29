@@ -115,6 +115,14 @@
       "failed": "Sa pa mache. Tanpri eseye ankò."
     }
   },
+  "connect": {
+    "intro": "Ou gen yon kesyon? Voye yon mesaj ba nou.",
+    "name": "Non",
+    "email": "Imèl",
+    "phone": "Telefòn (si ou vle)",
+    "message": "Mesaj",
+    "send": "Voye mesaj la"
+  },
   "comingSoon": "Paj sa a ap disponib byento.",
   "home": {
     "welcome": "Byenveni nan {church}",

@@ -115,6 +115,14 @@
       "failed": "That didn't work. Please try again."
     }
   },
+  "connect": {
+    "intro": "Have a question? Send us a message.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "send": "Send message"
+  },
   "comingSoon": "This page is coming soon.",
   "home": {
     "welcome": "Welcome to {church}",
