@@ -62,6 +62,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | `src/components/` | Header, menu tabs, language button, footer |
 | `src/components/auth/` | Login, forgotten password, and log out |
 | `src/components/announcements/` | Showing, writing, and deleting announcements |
+| `src/lib/church.ts` | The church's address, phone, service times, and Zelle. Fill these in before launch |
 | `src/app/globals.css` | The site's colors and text size |
 | `messages/` | The site's wording, one file per language |
 | `src/i18n/` | Which languages the site has |
