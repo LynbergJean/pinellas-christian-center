@@ -73,6 +73,12 @@
     "loading": "Ap chaje…",
     "newAnnouncement": "Ekri yon nouvo anons",
     "tools": {
+      "messages": {
+        "title": "Mesaj yo",
+        "hint": "Li mesaj moun voye nan paj Kontakte nou.",
+        "empty": "Poko gen mesaj.",
+        "error": "Nou pa ka montre mesaj yo kounye a. Tanpri eseye ankò pita."
+      },
       "announcements": {
         "title": "Anons yo",
         "hint": "Gade, modifye oswa efase anons yo."

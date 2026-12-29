@@ -73,6 +73,12 @@
     "loading": "Loading…",
     "newAnnouncement": "Write a new announcement",
     "tools": {
+      "messages": {
+        "title": "Messages",
+        "hint": "Read messages from the Connect page.",
+        "empty": "No messages yet.",
+        "error": "We can't show the messages right now. Please try again later."
+      },
       "announcements": {
         "title": "Announcements",
         "hint": "See, change or delete announcements."

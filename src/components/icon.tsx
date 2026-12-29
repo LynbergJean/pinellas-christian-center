@@ -14,6 +14,7 @@ const paths = {
   trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
   announcements: "M4 10v4h3l9 4V6L7 10zM8 14v5h3v-4M19 10v4",
   attach: "M12 16V5M8 9l4-4 4 4M5 15v4h14v-4",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
 } as const;
 
 export type IconName = keyof typeof paths;
