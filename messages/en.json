@@ -19,6 +19,39 @@
     "empty": "No announcements yet."
   },
   "comingSoon": "This page is coming soon.",
+  "home": {
+    "serviceTimes": "Service times",
+    "serviceTimesSoon": "Service times are coming soon.",
+    "address": "Address",
+    "addressSoon": "Our address is coming soon.",
+    "directions": "Get directions",
+    "phone": "Phone",
+    "phoneSoon": "Our phone number is coming soon.",
+    "call": "Call {phone}"
+  },
+  "days": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "giving": {
+    "title": "Give with Zelle",
+    "soon": "Our Zelle information is coming soon. Please don't send money until you see it here.",
+    "sendTo": "Send to:",
+    "openBank": "Open your bank's app and choose Zelle.",
+    "enter": "Enter {sendTo}.",
+    "checkName": "Check that the name shown is {accountName}. If it isn't, stop and don't send.",
+    "send": "Type the amount and send."
+  },
+  "copy": {
+    "button": "Copy",
+    "done": "Copied",
+    "failed": "Couldn't copy. Please type it in instead."
+  },
   "notFound": {
     "title": "We can't find that page",
     "backHome": "Go to the home page"

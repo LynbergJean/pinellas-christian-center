@@ -19,6 +19,39 @@
     "empty": "Poko gen anons."
   },
   "comingSoon": "Paj sa a ap disponib byento.",
+  "home": {
+    "serviceTimes": "Orè sèvis yo",
+    "serviceTimesSoon": "Orè sèvis yo ap disponib byento.",
+    "address": "Adrès",
+    "addressSoon": "Adrès nou ap disponib byento.",
+    "directions": "Gade wout la",
+    "phone": "Telefòn",
+    "phoneSoon": "Nimewo telefòn nou ap disponib byento.",
+    "call": "Rele {phone}"
+  },
+  "days": {
+    "sunday": "Dimanch",
+    "monday": "Lendi",
+    "tuesday": "Madi",
+    "wednesday": "Mèkredi",
+    "thursday": "Jedi",
+    "friday": "Vandredi",
+    "saturday": "Samdi"
+  },
+  "giving": {
+    "title": "Bay ofrann ak Zelle",
+    "soon": "Enfòmasyon Zelle nou ap disponib byento. Tanpri pa voye lajan toutotan ou pa wè li isit la.",
+    "sendTo": "Voye bay:",
+    "openBank": "Louvri aplikasyon bank ou epi chwazi Zelle.",
+    "enter": "Antre {sendTo}.",
+    "checkName": "Verifye non ki parèt la se {accountName}. Si se pa li, kanpe epi pa voye lajan.",
+    "send": "Tape kantite lajan an epi voye li."
+  },
+  "copy": {
+    "button": "Kopye",
+    "done": "Li kopye",
+    "failed": "Nou pa t ka kopye li. Tanpri tape li pito."
+  },
   "notFound": {
     "title": "Nou pa jwenn paj sa a",
     "backHome": "Ale sou paj akèy la"

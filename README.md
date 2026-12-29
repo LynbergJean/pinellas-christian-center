@@ -58,6 +58,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 |---|---|
 | `src/app/[locale]/` | The pages. `layout.tsx` is the frame around all of them |
 | `src/components/` | Header, menu tabs, language button, footer |
+| `src/lib/church.ts` | The church's address, phone, service times, and Zelle. Fill these in before launch |
 | `src/app/globals.css` | The site's colors and text size |
 | `messages/` | The site's wording, one file per language |
 | `src/i18n/` | Which languages the site has |
