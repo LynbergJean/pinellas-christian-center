@@ -120,6 +120,43 @@
       "failed": "Sa pa mache. Tanpri eseye ankò."
     }
   },
+  "sermons": {
+    "loading": "Predikasyon yo ap chaje…",
+    "empty": "Poko gen predikasyon.",
+    "error": "Nou pa ka montre predikasyon yo kounye a. Tanpri eseye ankò pita.",
+    "onYoutube": "Gade l sou YouTube"
+  },
+  "sermonEditor": {
+    "manage": "Predikasyon yo",
+    "new": "Ajoute yon predikasyon",
+    "editTitle": "Modifye predikasyon an",
+    "edit": "Modifye",
+    "confirmDelete": "Èske ou vle retire predikasyon sa a sou sit la? Videyo a ap rete sou YouTube.",
+    "link": "Lyen YouTube",
+    "linkHint": "Sou YouTube, louvri videyo a, peze Pataje, epi Kopye lyen. Kole l la a.",
+    "looking": "N ap chèche videyo a…",
+    "preview": "Videyo a",
+    "title": "Tit",
+    "titleHint": "Nou pran tit la sou YouTube. Ou ka chanje l.",
+    "date": "Dat predikasyon an",
+    "publish": "Mete l sou sit la",
+    "save": "Anrejistre chanjman yo",
+    "cancel": "Anile",
+    "saving": "Ap anrejistre…",
+    "done": "Fini! Predikasyon an sou sit la.",
+    "seeOnSite": "Gade l sou sit la",
+    "back": "Retounen nan predikasyon yo",
+    "errors": {
+      "link": "Sa a se pa lyen yon videyo YouTube. Tanpri kopye l ankò.",
+      "unavailable": "Nou pa ka montre videyo sa a. Petèt li prive oswa li efase. Sou YouTube, mete l Piblik oswa Non repètorye, epi kole lyen an ankò.",
+      "duplicate": "Videyo sa a sou sit la deja.",
+      "title": "Tanpri ekri yon tit.",
+      "date": "Tanpri chwazi dat la.",
+      "future": "Dat sa a poko rive. Tanpri chwazi yon lòt.",
+      "login": "Ou dekonekte. Tanpri konekte epi eseye ankò.",
+      "failed": "Sa pa mache. Tanpri eseye ankò."
+    }
+  },
   "leaders": {
     "title": "Paj responsab yo",
     "hello": "Bonjou, {name}!",
@@ -139,6 +176,10 @@
       "calendar": {
         "title": "Kalandriye",
         "hint": "Ajoute, modifye oswa efase sa k ap fèt chak semèn."
+      },
+      "sermons": {
+        "title": "Predikasyon yo",
+        "hint": "Mete yon videyo predikasyon ki sou YouTube."
       }
     },
     "back": "Retounen nan paj responsab yo",

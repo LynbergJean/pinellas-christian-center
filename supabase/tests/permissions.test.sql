@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(42);
+select plan(50);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.com', '{"full_name":"Test Admin"}'),
@@ -105,6 +105,22 @@ select throws_ok($$ delete from events $$, '42501', null, 'visitors cannot delet
 select pg_temp.act_as('leader');
 delete from events where title = 'Picnic';
 select is((select count(*) from events), 1::bigint, 'leader deletes an event');
+
+-- Sermons
+select lives_ok($$ insert into sermons (youtube_id, title, preached_on) values ('aB3_-6789xY', 'Hope', '2026-12-27') $$, 'leader adds a sermon');
+select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('aB3_-6789xY', 'Again', '2026-12-27') $$, '23505', null, 'a video is added only once');
+select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('https://x.co', 'Link', '2026-12-27') $$, '23514', null, 'a sermon needs a YouTube video id');
+select pg_temp.act_as('other');
+select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('bbbbbbbbbbb', 'Sneaky', '2026-12-27') $$, '42501', null, 'member cannot add sermons');
+update sermons set title = 'Changed';
+delete from sermons;
+select pg_temp.act_as('visitor');
+select is((select string_agg(title, ',') from sermons), 'Hope', 'visitors see sermons, which members cannot change');
+select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('ccccccccccc', 'Spam', '2026-12-27') $$, '42501', null, 'visitors cannot add sermons');
+select throws_ok($$ delete from sermons $$, '42501', null, 'visitors cannot delete sermons');
+select pg_temp.act_as('leader');
+delete from sermons;
+select is((select count(*) from sermons), 0::bigint, 'leader deletes a sermon');
 
 select * from finish();
 rollback;

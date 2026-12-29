@@ -18,6 +18,7 @@ import { photos } from "@/lib/photos";
 const tools = [
   { href: "/admin/announcements", label: "announcements", icon: "announcements" },
   { href: "/admin/calendar", label: "calendar", icon: "calendar" },
+  { href: "/admin/sermons", label: "sermons", icon: "play" },
   { href: "/admin/messages", label: "messages", icon: "mail" },
 ] as const;
 

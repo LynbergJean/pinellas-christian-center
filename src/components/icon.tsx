@@ -15,6 +15,7 @@ const paths = {
   announcements: "M4 10v4h3l9 4V6L7 10zM8 14v5h3v-4M19 10v4",
   attach: "M12 16V5M8 9l4-4 4 4M5 15v4h14v-4",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+  play: "M3 5h18v14H3zM10 9l5 3-5 3z",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6",
 } as const;
 

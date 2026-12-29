@@ -2,7 +2,7 @@
 
 The church's announcements website. Anyone can read announcements. Leaders post them, with videos and voice notes if they like. Members can make an account, join groups, and submit posts for approval.
 
-The database, permissions, API, site layout, announcements, weekly calendar, and the leaders' login and dashboard work. Member sign-up and the other tabs are still to be built.
+The database, permissions, API, site layout, announcements, weekly calendar, sermons, and the leaders' login and dashboard work. Member sign-up and the other tabs are still to be built.
 
 Built with [Next.js](https://nextjs.org/docs), [Supabase](https://supabase.com/docs) (database, logins, file storage), and Vercel for hosting.
 
@@ -48,6 +48,8 @@ Open http://localhost:3000. You should see "Poko gen anons" or "No announcements
 | Submit a post for approval | | yes | | |
 | See the calendar | yes | yes | yes | yes |
 | Add, edit or delete calendar events | | | yes | yes |
+| Watch sermons | yes | yes | yes | yes |
+| Add, edit or delete sermons | | | yes | yes |
 | Publish, approve, edit or delete any post | | | yes | yes |
 | Add videos and voice notes | | | yes | yes |
 | See the member list and change roles | | | | yes |
@@ -66,6 +68,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | `src/components/auth/` | Login, forgotten password, and log out |
 | `src/components/announcements/` | Showing, writing, and deleting announcements |
 | `src/components/calendar/` | Showing, writing, and deleting calendar events |
+| `src/components/sermons/` | Showing, writing, and deleting sermons |
 | `src/lib/calendar.ts` | Works out the week, in the church's time zone |
 | `src/lib/church.ts` | The church's address, phone, service times, and Zelle. Fill these in before launch |
 | `src/app/globals.css` | The site's colors and text size |
@@ -117,7 +120,7 @@ Pages line up with the middle column by themselves. Keep words at the normal tex
 
 Every page's address starts with its language: `/ht/sermons` or `/en/sermons`. First-time visitors get the language their device is set to, or Kreyòl if we don't have it. After that, the site remembers what they pick.
 
-**To build a page,** open its file, such as `src/app/[locale]/sermons/page.tsx`, and replace `<ComingSoon />`.
+**To build a page,** open its file, such as `src/app/[locale]/events/page.tsx`, and replace `<ComingSoon />`.
 
 **To add wording,** don't type it into the page. Put it in both `messages/en.json` and `messages/ht.json`, then use it by name:
 
@@ -148,6 +151,12 @@ This covers the site's own wording. The pastor writes each post in Kreyòl, Engl
 The home page shows this week's events, from Sunday through next Sunday. Leaders add, edit, and delete them at `/admin/calendar`.
 
 An event happens every week or one time only. Weekly events show up by themselves until someone deletes them. One-time events leave the leaders' list once their week is over, but stay in the `events` table.
+
+## Sermons
+
+`/sermons` shows the 100 newest videos, with the newest one biggest. Leaders add, edit, and delete them at `/admin/sermons`.
+
+The pastor pastes a YouTube link, and the title fills in from YouTube. YouTube keeps hosting the video, and we save only its id, title, and date in the `sermons` table. The video has to be Public or Unlisted, and YouTube has to allow embedding, which it does unless someone turns it off.
 
 ## Leaders' pages
 
