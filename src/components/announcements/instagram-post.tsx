@@ -20,7 +20,7 @@ export function InstagramPost({ url, label }: { url: string; label: string }) {
           href={url}
           target="_blank"
           rel="noopener"
-          className="inline-flex min-h-12 items-center font-bold text-brand underline"
+          className="inline-flex min-h-12 items-center font-semibold text-brand underline"
         >
           {label}
         </a>

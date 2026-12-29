@@ -126,8 +126,8 @@ function EditorForm({ announcement }: Props) {
 
   if (status === "done") {
     return (
-      <div className="max-w-2xl rounded-xl bg-brand-soft p-6 sm:p-8">
-        <p role="status" className="flex items-start gap-3 font-display text-3xl leading-tight font-bold">
+      <div className="max-w-2xl rounded-3xl bg-brand-soft p-6 sm:p-8">
+        <p role="status" className="flex items-start gap-3 font-display text-3xl leading-tight font-semibold">
           <Icon name="check" className="size-9 text-brand" />
           {t("done")}
         </p>
@@ -158,9 +158,9 @@ function EditorForm({ announcement }: Props) {
       <fieldset disabled={status === "saving"} className="space-y-10">
         <p className="text-xl">{t("languageHint")}</p>
         {routing.locales.map((locale) => (
-          <fieldset key={locale} className="rounded-xl bg-brand-soft p-5 sm:p-8">
+          <fieldset key={locale} className="rounded-3xl bg-brand-soft p-5 sm:p-8">
             <legend className="sr-only">{languageNames[locale]}</legend>
-            <p aria-hidden="true" className="mb-4 font-display text-3xl leading-tight font-bold text-brand">
+            <p aria-hidden="true" className="mb-4 font-display text-3xl leading-tight font-semibold text-brand">
               {languageNames[locale]}
             </p>
             <label htmlFor={idFor(`title-${locale}`)} className={labelStyle}>
@@ -192,11 +192,11 @@ function EditorForm({ announcement }: Props) {
         ))}
 
         <section>
-          <h2 className="text-3xl leading-tight font-bold">{t("media")}</h2>
+          <h2 className="text-3xl leading-tight font-semibold">{t("media")}</h2>
           <p className="mt-2 text-lg">{t("mediaHint")}</p>
           <ul className="mt-4 space-y-4">
             {savedMedia.map((item) => (
-              <li key={item.url} className="rounded-xl border-2 border-line p-4">
+              <li key={item.url} className="rounded-3xl border-2 border-line p-4">
                 <MediaPlayer kind={item.input.kind} url={item.url} />
                 <button
                   type="button"
@@ -208,8 +208,8 @@ function EditorForm({ announcement }: Props) {
               </li>
             ))}
             {files.map((file, index) => (
-              <li key={index} className="rounded-xl border-2 border-line p-4">
-                <p className="text-lg font-bold wrap-anywhere">{file.name}</p>
+              <li key={index} className="rounded-3xl border-2 border-line p-4">
+                <p className="text-lg font-semibold wrap-anywhere">{file.name}</p>
                 <button
                   type="button"
                   className={`${secondaryButton} mt-3`}
@@ -233,7 +233,7 @@ function EditorForm({ announcement }: Props) {
         </section>
 
         <div>
-          <label htmlFor={idFor("instagram")} className="font-display text-3xl leading-tight font-bold">
+          <label htmlFor={idFor("instagram")} className="font-display text-3xl leading-tight font-semibold">
             {t("instagram")}
           </label>
           <p className="mt-2 text-lg">{t("instagramHint")}</p>
@@ -259,7 +259,7 @@ function EditorForm({ announcement }: Props) {
             {t("cancel")}
           </Link>
         </div>
-        <p role="status" className="mt-3 text-lg font-bold">
+        <p role="status" className="mt-3 text-lg font-semibold">
           {status === "saving" && t("saving")}
         </p>
         {errorFor("save")}

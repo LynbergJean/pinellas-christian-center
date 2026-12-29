@@ -26,14 +26,14 @@ export function MenuTabs() {
         aria-expanded={isOpen}
         aria-controls={listId}
         onClick={() => setOpenedOn(isOpen ? null : pathname)}
-        className="flex min-h-12 shrink-0 cursor-pointer items-center gap-2 rounded-lg border-2 border-brand px-3 font-bold text-brand hover:bg-brand-soft lg:hidden"
+        className="flex min-h-12 shrink-0 cursor-pointer items-center gap-2 gloss rounded-full bg-brand px-4 sm:px-5 font-semibold text-white hover:bg-brand-dark xl:hidden"
       >
         <Icon name={isOpen ? "close" : "menu"} />
         {t("layout.menu")}
       </button>
       <ul
         id={listId}
-        className={`${isOpen ? "block" : "hidden"} mt-3 w-full divide-y divide-line border-t border-line lg:mt-0 lg:-mr-3 lg:flex lg:w-auto lg:gap-1 lg:divide-y-0 lg:border-0`}
+        className={`${isOpen ? "block" : "hidden"} card absolute inset-x-0 top-full mt-2 p-3 xl:static xl:mt-0 xl:flex xl:gap-1 xl:bg-transparent xl:p-0 xl:shadow-none`}
       >
         {menuTabs.map(({ href, label }) => {
           const isCurrent = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -43,10 +43,10 @@ export function MenuTabs() {
                 href={href}
                 aria-current={isCurrent ? "page" : undefined}
                 onClick={() => setOpenedOn(null)}
-                className="flex min-h-14 items-center justify-between px-1 text-xl font-bold text-ink -outline-offset-4 hover:text-brand aria-[current=page]:text-brand lg:min-h-12 lg:rounded-lg lg:px-3 lg:text-base lg:hover:bg-brand-soft lg:aria-[current=page]:bg-brand-soft"
+                className="flex min-h-14 items-center justify-between rounded-2xl px-4 text-xl font-semibold text-ink -outline-offset-4 hover:bg-brand-soft hover:text-brand aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand xl:min-h-12 xl:rounded-full xl:px-3.5 xl:text-base"
               >
                 {t(`nav.${label}`)}
-                {isCurrent && <Icon name="check" className="size-6 lg:hidden" />}
+                {isCurrent && <Icon name="check" className="size-6 xl:hidden" />}
               </Link>
             </li>
           );

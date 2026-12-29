@@ -13,7 +13,7 @@ export default function NewAnnouncementPage() {
   const t = useTranslations("announcementEditor");
   return (
     <>
-      <h1 className="mb-8 text-4xl leading-tight font-bold sm:text-5xl">{t("new")}</h1>
+      <h1 className="mb-8 text-4xl leading-tight font-semibold sm:text-5xl">{t("new")}</h1>
       <LeadersOnly>
         <AnnouncementEditor />
       </LeadersOnly>

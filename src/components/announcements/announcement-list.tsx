@@ -9,9 +9,9 @@ export async function AnnouncementList() {
   const { announcements } = await load();
   if (!announcements?.length) return <NoAnnouncements isError={!announcements} />;
   return (
-    <ul className="divide-y divide-line">
+    <ul className="grid max-w-3xl gap-5">
       {announcements.map((announcement) => (
-        <li key={announcement.id} className="py-8 first:pt-0">
+        <li key={announcement.id} className="rise">
           <AnnouncementCard announcement={announcement} heading="h2" />
         </li>
       ))}
@@ -31,12 +31,12 @@ export async function NewestAnnouncements() {
 
   return (
     <>
-      <div className={others.length > 0 ? "grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12" : ""}>
+      <div className={others.length > 0 ? "grid gap-5 lg:grid-cols-[3fr_2fr]" : ""}>
         <AnnouncementCard announcement={newest} heading="h3" featured />
         {others.length > 0 && (
-          <ul className="divide-y divide-line">
+          <ul className="grid gap-5">
             {others.map((announcement) => (
-              <li key={announcement.id} className="py-6 first:pt-0 last:pb-0 lg:first:pt-6">
+              <li key={announcement.id} className="rise">
                 <AnnouncementCard announcement={announcement} heading="h3" />
               </li>
             ))}

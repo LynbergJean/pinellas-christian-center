@@ -14,7 +14,7 @@ export function LoginForm() {
       <EmailField />
       <PasswordField />
       <SubmitArea state={state} isPending={isPending} label={t("logIn")} pendingLabel={t("loggingIn")} />
-      <Link href="/forgot-password" className="flex min-h-12 items-center justify-center text-lg font-bold text-brand underline underline-offset-4">
+      <Link href="/forgot-password" className="flex min-h-12 items-center justify-center text-lg font-semibold text-brand underline underline-offset-4">
         {t("forgot")}
       </Link>
     </form>

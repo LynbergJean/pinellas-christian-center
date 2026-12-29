@@ -34,8 +34,8 @@ type ChurchInfo = {
  *   zelle: { sendTo: "name@example.com", accountName: "Name on the account" },
  */
 export const churchInfo: ChurchInfo = {
-  address: null,
-  phone: null,
+  address: "1315 9th Ave N, St. Petersburg, FL 33705",
+  phone: "(727) 898-2389",
   serviceTimes: [],
   zelle: null,
 };

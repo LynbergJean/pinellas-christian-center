@@ -8,6 +8,7 @@ import { LeadersOnly } from "@/components/leaders-only";
 import { PageHeader } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import { getCurrentMember } from "@/lib/current-member";
+import { photos } from "@/lib/photos";
 
 /**
  * What the pastor can manage, in order. To add something, such as the
@@ -25,7 +26,7 @@ export default function DashboardPage() {
   const t = useTranslations("leaders");
   return (
     <>
-      <PageHeader title={t("title")}>
+      <PageHeader title={t("title")} photo={photos.connect}>
         {/* Holds its line while the name loads, so the page doesn't jump. */}
         <p className="min-h-[1.5em]">
           <Suspense>
@@ -52,20 +53,20 @@ async function Dashboard() {
     <div className="max-w-2xl">
       <Link
         href="/admin/announcements/new"
-        className="flex items-center gap-5 rounded-xl bg-sun p-6 font-display text-2xl leading-tight font-bold transition-colors hover:bg-sun-dark sm:p-8 sm:text-3xl"
+        className="gloss flex items-center gap-5 rounded-3xl bg-sun p-6 font-display text-2xl leading-tight font-semibold transition-colors hover:bg-sun-dark sm:p-8 sm:text-3xl"
       >
         <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-ink text-white">
           <Icon name="plus" className="size-8" />
         </span>
         {t("newAnnouncement")}
       </Link>
-      <ul className="mt-6 divide-y divide-line border-y border-line">
+      <ul className="card mt-5 divide-y divide-line">
         {tools.map(({ href, label, icon }) => (
           <li key={href}>
-            <Link href={href} className="group flex items-center gap-5 py-6 sm:px-8">
-              <Icon name={icon} className="mx-2 size-10 text-brand" />
+            <Link href={href} className="group flex items-center gap-5 p-6 sm:px-8">
+              <Icon name={icon} className="size-10 text-brand" />
               <span className="min-w-0 grow">
-                <span className="block font-display text-2xl leading-tight font-bold group-hover:text-brand">
+                <span className="block font-display text-2xl leading-tight font-semibold group-hover:text-brand">
                   {t(`tools.${label}.title`)}
                 </span>
                 <span className="mt-1 block text-lg text-ink-soft">{t(`tools.${label}.hint`)}</span>
