@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { routing } from "@/i18n/routing";
 import { fileTypeFromName, normalizeInstagramUrl } from "@/lib/media";
 import type { Database } from "@/lib/database.types";
 
@@ -31,21 +32,31 @@ const instagramPost = z.object({
   }),
 });
 
+const title = z.string("Add a title").trim().min(1, "Add a title").max(200);
+const body = z.string().trim().max(10_000);
+
 const fields = {
-  title: z.string("Add a title").trim().min(1, "Add a title").max(200),
-  body: z.string().trim().max(10_000),
+  title,
+  body,
+  /** The language the title and body are written in. */
+  language: z.enum(routing.locales),
+  /** The same text in other languages, such as { "en": { "title": "...", "body": "..." } }. */
+  translations: z.partialRecord(z.enum(routing.locales), z.object({ title, body: body.default("") })),
   category: z.enum(categories),
   groupId: z.uuid().nullable(),
   eventAt: z.iso.datetime({ offset: true }).nullable(),
+  media: z.array(z.discriminatedUnion("kind", [uploadedFile, instagramPost])).max(5),
 };
 
 export const createAnnouncementSchema = z.object({
   title: fields.title,
   body: fields.body.default(""),
+  language: fields.language.default(routing.defaultLocale),
+  translations: fields.translations.default({}),
   category: fields.category.default("general"),
   groupId: fields.groupId.default(null),
   eventAt: fields.eventAt.default(null),
-  media: z.array(z.discriminatedUnion("kind", [uploadedFile, instagramPost])).max(5).default([]),
+  media: fields.media.default([]),
 });
 
 export const updateAnnouncementSchema = z

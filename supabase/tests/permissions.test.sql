@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(29);
+select plan(32);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.com', '{"full_name":"Test Admin"}'),
@@ -66,6 +66,13 @@ update announcements set status = 'published';
 select pg_temp.act_as('visitor');
 select is((select count(*) from announcements), 1::bigint, 'visitors see it once approved');
 select is((select count(*) from announcement_media), 1::bigint, 'visitors see its media once approved');
+
+-- Languages
+select pg_temp.act_as('leader');
+select lives_ok($$ update announcements set language = 'ht', translations = '{"en":{"title":"Hello","body":""}}' $$, 'leader adds a translation');
+select throws_ok($$ update announcements set translations = '[]' $$, '23514', null, 'translations must be listed by language');
+select pg_temp.act_as('visitor');
+select is((select translations -> 'en' ->> 'title' from announcements), 'Hello', 'visitors can read translations');
 
 -- Author after approval
 select pg_temp.act_as('member');

@@ -43,3 +43,19 @@ export function normalizeInstagramUrl(input: string): string | null {
   const type = match[1].startsWith("reel") ? "reel" : "p";
   return `https://www.instagram.com/${type}/${match[2]}/`;
 }
+
+/** A voice note or video in Storage, or a link to an Instagram post. */
+export type MediaInput =
+  | { kind: "audio" | "video"; storagePath: string }
+  | { kind: "instagram"; url: string };
+
+/** Turns one item of the API's `media` list into a database row. */
+export function mediaRow(announcementId: string, item: MediaInput, position: number) {
+  return {
+    announcement_id: announcementId,
+    kind: item.kind,
+    storage_path: item.kind === "instagram" ? null : item.storagePath,
+    instagram_url: item.kind === "instagram" ? item.url : null,
+    position,
+  };
+}

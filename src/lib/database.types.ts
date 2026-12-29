@@ -1,6 +1,8 @@
 // Matches supabase/migrations. After changing the database, regenerate with:
 //   npm run db:types
 
+type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
 type Table<Row, Insert, Update, Relationships extends unknown[] = []> = {
   Row: Row;
   Insert: Insert;
@@ -41,6 +43,8 @@ export type Database = {
           event_at: string | null;
           status: Database["public"]["Enums"]["announcement_status"];
           author_id: string | null;
+          language: string;
+          translations: Json;
           created_at: string;
           updated_at: string;
         },
@@ -51,6 +55,8 @@ export type Database = {
           group_id?: string | null;
           event_at?: string | null;
           status?: Database["public"]["Enums"]["announcement_status"];
+          language?: string;
+          translations?: Json;
         },
         {
           title?: string;
@@ -59,6 +65,8 @@ export type Database = {
           group_id?: string | null;
           event_at?: string | null;
           status?: Database["public"]["Enums"]["announcement_status"];
+          language?: string;
+          translations?: Json;
         },
         [
           {

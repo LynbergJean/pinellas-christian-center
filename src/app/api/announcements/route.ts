@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { listAnnouncements } from "@/lib/announcements";
 import { databaseError, errorResponse, readBody } from "@/lib/api";
 import { getCurrentMember } from "@/lib/current-member";
+import { mediaRow } from "@/lib/media";
 import { createClient } from "@/lib/supabase/server";
 import { createAnnouncementSchema, listAnnouncementsSchema } from "@/lib/validation";
 
@@ -32,6 +33,8 @@ export async function POST(request: Request) {
     .insert({
       title: input.title,
       body: input.body,
+      language: input.language,
+      translations: input.translations,
       category: input.category,
       group_id: input.groupId,
       event_at: input.eventAt,
@@ -43,13 +46,7 @@ export async function POST(request: Request) {
 
   if (input.media.length > 0) {
     const { error: mediaError } = await supabase.from("announcement_media").insert(
-      input.media.map((item, position) => ({
-        announcement_id: announcement.id,
-        kind: item.kind,
-        storage_path: item.kind === "instagram" ? null : item.storagePath,
-        instagram_url: item.kind === "instagram" ? item.url : null,
-        position,
-      })),
+      input.media.map((item, position) => mediaRow(announcement.id, item, position)),
     );
     if (mediaError) {
       // Don't leave a half-finished announcement on the site.

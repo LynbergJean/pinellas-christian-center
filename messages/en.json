@@ -15,8 +15,57 @@
     "connect": "Connect"
   },
   "announcements": {
+    "title": "Announcements",
     "loading": "Loading announcements…",
-    "empty": "No announcements yet."
+    "empty": "No announcements yet.",
+    "error": "We can't show the announcements right now. Please try again later.",
+    "seeAll": "See all announcements",
+    "onlyIn": {
+      "ht": "This announcement is only in Kreyòl.",
+      "en": "This announcement is only in English."
+    },
+    "media": {
+      "audio": "Voice note",
+      "video": "Video",
+      "instagram": "See it on Instagram"
+    }
+  },
+  "announcementEditor": {
+    "leadersOnly": "This page is for church leaders. Please log in first.",
+    "loading": "Loading…",
+    "manage": "Announcements",
+    "new": "New announcement",
+    "edit": "Edit",
+    "editTitle": "Edit announcement",
+    "delete": "Delete",
+    "confirmDelete": "Delete this announcement? You can't get it back.",
+    "yesDelete": "Yes, delete it",
+    "noKeep": "No, keep it",
+    "back": "Back to announcements",
+    "languageHint": "Write it in both languages if you can. You can leave one empty.",
+    "title": "Title",
+    "message": "Message",
+    "media": "Voice note or video",
+    "mediaHint": "Add a WhatsApp voice note or a video from your phone. This is optional.",
+    "chooseFile": "Choose a file",
+    "remove": "Remove",
+    "instagram": "Instagram link",
+    "instagramHint": "In Instagram, open the post, tap Share, then Copy link. Paste it here. This is optional.",
+    "publish": "Publish",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving… Please keep this page open.",
+    "done": "Done! Your announcement is on the website.",
+    "seeOnSite": "See it on the website",
+    "errors": {
+      "title": "Please write a title.",
+      "file": "That file won't work. Please choose a voice note or a video.",
+      "size": "That file is too big. The limit is 50 MB.",
+      "count": "You can add up to 5 voice notes, videos and links.",
+      "instagram": "That isn't a link to an Instagram post or reel. Please copy it again.",
+      "login": "You are logged out. Please log in and try again.",
+      "failed": "That didn't work. Please try again."
+    }
   },
   "comingSoon": "This page is coming soon.",
   "home": {

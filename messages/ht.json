@@ -15,8 +15,57 @@
     "connect": "Kontakte nou"
   },
   "announcements": {
+    "title": "Anons",
     "loading": "Anons yo ap chaje…",
-    "empty": "Poko gen anons."
+    "empty": "Poko gen anons.",
+    "error": "Nou pa ka montre anons yo kounye a. Tanpri eseye ankò pita.",
+    "seeAll": "Wè tout anons yo",
+    "onlyIn": {
+      "ht": "Anons sa a an kreyòl sèlman.",
+      "en": "Anons sa a an angle sèlman."
+    },
+    "media": {
+      "audio": "Mesaj vokal",
+      "video": "Videyo",
+      "instagram": "Gade l sou Instagram"
+    }
+  },
+  "announcementEditor": {
+    "leadersOnly": "Paj sa a se pou responsab legliz la. Tanpri konekte anvan.",
+    "loading": "Ap chaje…",
+    "manage": "Anons yo",
+    "new": "Nouvo anons",
+    "edit": "Modifye",
+    "editTitle": "Modifye anons la",
+    "delete": "Efase",
+    "confirmDelete": "Èske ou vle efase anons sa a? Ou p ap ka jwenn li ankò.",
+    "yesDelete": "Wi, efase l",
+    "noKeep": "Non, kite l",
+    "back": "Retounen nan anons yo",
+    "languageHint": "Ekri l nan toude lang yo si ou kapab. Ou ka kite youn vid.",
+    "title": "Tit",
+    "message": "Mesaj",
+    "media": "Mesaj vokal oswa videyo",
+    "mediaHint": "Mete yon mesaj vokal WhatsApp oswa yon videyo ki nan telefòn ou. Ou pa oblije.",
+    "chooseFile": "Chwazi yon fichye",
+    "remove": "Retire",
+    "instagram": "Lyen Instagram",
+    "instagramHint": "Sou Instagram, louvri piblikasyon an, peze Pataje, epi Kopye lyen. Kole l la a. Ou pa oblije.",
+    "publish": "Pibliye",
+    "save": "Anrejistre chanjman yo",
+    "cancel": "Anile",
+    "saving": "Ap anrejistre… Tanpri kite paj sa a louvri.",
+    "done": "Fini! Anons ou a sou sit la.",
+    "seeOnSite": "Gade l sou sit la",
+    "errors": {
+      "title": "Tanpri ekri yon tit.",
+      "file": "Fichye sa a pa bon. Tanpri chwazi yon mesaj vokal oswa yon videyo.",
+      "size": "Fichye sa a twò gwo. Limit la se 50 MB.",
+      "count": "Ou ka mete jiska 5 mesaj vokal, videyo ak lyen.",
+      "instagram": "Sa a se pa lyen yon piblikasyon oswa yon reel Instagram. Tanpri kopye l ankò.",
+      "login": "Ou dekonekte. Tanpri konekte epi eseye ankò.",
+      "failed": "Sa pa mache. Tanpri eseye ankò."
+    }
   },
   "comingSoon": "Paj sa a ap disponib byento.",
   "home": {
