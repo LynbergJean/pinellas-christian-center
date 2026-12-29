@@ -38,8 +38,8 @@ export function DeleteAnnouncement({ id, title }: { id: string; title: string })
     );
   }
   return (
-    <div role="group" aria-label={title} className="w-full rounded-lg bg-danger-soft p-5">
-      <p className="text-lg font-bold">{t("confirmDelete")}</p>
+    <div role="group" aria-label={title} className="w-full rounded-2xl bg-danger-soft p-5">
+      <p className="text-lg font-semibold">{t("confirmDelete")}</p>
       <div className="mt-3 flex flex-wrap gap-3">
         {/* Focus lands on the safe choice. */}
         <button autoFocus type="button" className={secondaryButton} disabled={isDeleting} onClick={() => setIsAsking(false)}>
@@ -50,7 +50,7 @@ export function DeleteAnnouncement({ id, title }: { id: string; title: string })
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-3 font-bold text-danger">
+        <p role="alert" className="mt-3 font-semibold text-danger">
           {t(`errors.${error}`)}
         </p>
       )}

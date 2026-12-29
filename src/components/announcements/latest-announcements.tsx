@@ -8,7 +8,7 @@ export function LatestAnnouncements() {
   const titleId = useId();
   return (
     <section aria-labelledby={titleId} className="py-12 sm:py-16">
-      <h2 id={titleId} className="mb-6 text-4xl leading-tight font-bold sm:mb-8 sm:text-5xl">
+      <h2 id={titleId} className="mb-6 text-4xl leading-tight font-semibold sm:mb-8 sm:text-5xl">
         {t("title")}
       </h2>
       <Suspense fallback={<p className="text-xl">{t("loading")}</p>}>

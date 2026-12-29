@@ -25,7 +25,7 @@ export function CopyButton({ text }: { text: string }) {
         <Icon name={result === "done" ? "check" : "copy"} />
         {t("button")}
       </button>
-      <p role="status" className="text-lg font-bold">
+      <p role="status" className="text-lg font-semibold">
         {result && t(result)}
       </p>
     </div>

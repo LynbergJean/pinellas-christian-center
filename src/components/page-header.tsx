@@ -13,9 +13,9 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="band band-top on-dark relative isolate mb-8 flex min-h-72 flex-col justify-end py-8 text-white sm:mb-12 sm:min-h-88 sm:py-12">
+    <div className="band band-top on-dark relative isolate mb-8 flex min-h-104 flex-col justify-end overflow-hidden rounded-b-[2rem] pt-44 pb-8 text-white sm:mb-12 sm:min-h-112 sm:pb-12">
       <BackgroundPhoto photo={photo} shade="words" isFirst />
-      <h1 className="text-[clamp(2rem,13vw,3rem)] leading-none font-extrabold sm:text-6xl">{title}</h1>
+      <h1 className="text-[clamp(2rem,13vw,3rem)] leading-none font-semibold sm:text-6xl">{title}</h1>
       {children && <div className="mt-3 max-w-prose text-xl">{children}</div>}
     </div>
   );

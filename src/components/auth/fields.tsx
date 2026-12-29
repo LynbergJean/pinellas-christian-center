@@ -66,7 +66,7 @@ export function PasswordField({ isNew = false }: { isNew?: boolean }) {
       <button
         type="button"
         onClick={() => setIsShown(!isShown)}
-        className="mt-1 min-h-12 cursor-pointer text-lg font-bold text-brand underline underline-offset-4"
+        className="mt-1 min-h-12 cursor-pointer text-lg font-semibold text-brand underline underline-offset-4"
       >
         {t(isShown ? "hidePassword" : "showPassword")}
       </button>

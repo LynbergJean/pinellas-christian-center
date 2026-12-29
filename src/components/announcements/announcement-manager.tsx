@@ -23,14 +23,14 @@ export async function AnnouncementManager() {
       </Link>
       {error && <p className="mt-8 text-xl">{tPublic("error")}</p>}
       {announcements?.length === 0 && <p className="mt-8 text-xl">{tPublic("empty")}</p>}
-      <ul className="mt-8 divide-y divide-line border-t border-line">
+      <ul className="mt-8 grid gap-4">
         {announcements?.map((announcement) => {
           const text = textFor(announcement, locale);
           return (
-            <li key={announcement.id} className="py-6 sm:flex sm:items-center sm:justify-between sm:gap-8">
+            <li key={announcement.id} className="card p-6 sm:flex sm:items-center sm:justify-between sm:gap-8">
               <div className="min-w-0">
                 <p className="text-ink-soft">{formatDate(announcement.created_at, locale)}</p>
-                <h2 lang={text.language} className="mt-1 text-2xl leading-tight font-bold wrap-anywhere">
+                <h2 lang={text.language} className="mt-1 text-2xl leading-tight font-semibold wrap-anywhere">
                   {text.title}
                 </h2>
               </div>

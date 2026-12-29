@@ -22,13 +22,13 @@ export function AnnouncementCard({
   const text = textFor(announcement, locale);
 
   return (
-    <article className={featured ? "h-full rounded-xl bg-guava-soft p-5 sm:p-8" : ""}>
-      <p className={featured ? "font-bold text-guava-deep" : "text-ink-soft"}>
+    <article className={featured ? "card h-full bg-linear-150 from-guava-soft to-white to-70% p-6 sm:p-9" : "card h-full p-6 sm:p-8"}>
+      <p className={featured ? "font-semibold text-guava-deep" : "text-ink-soft"}>
         {formatDate(announcement.created_at, locale)}
       </p>
       <div lang={text.language}>
         <Heading
-          className={`mt-1 leading-tight font-bold wrap-anywhere ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+          className={`mt-1 leading-tight font-semibold wrap-anywhere ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}
         >
           {text.title}
         </Heading>

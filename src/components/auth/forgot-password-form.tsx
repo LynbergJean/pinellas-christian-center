@@ -15,10 +15,10 @@ export function ForgotPasswordForm() {
       <SubmitArea state={state} isPending={isPending} label={t("sendLink")} pendingLabel={t("sending")} />
       <div role="status">
         {state.sent && !isPending && (
-          <p className="rounded-lg bg-brand-soft p-4 text-lg font-bold">{t("sent")}</p>
+          <p className="rounded-2xl bg-brand-soft p-4 text-lg font-semibold">{t("sent")}</p>
         )}
       </div>
-      <Link href="/login" className="flex min-h-12 items-center justify-center text-lg font-bold text-brand underline underline-offset-4">
+      <Link href="/login" className="flex min-h-12 items-center justify-center text-lg font-semibold text-brand underline underline-offset-4">
         {t("backToLogIn")}
       </Link>
     </form>

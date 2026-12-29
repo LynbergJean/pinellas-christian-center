@@ -78,7 +78,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 
 ## The look
 
-Colors are at the top of `src/app/globals.css`, and changing one there changes it everywhere.
+Colors are at the top of `src/app/globals.css`, and changing one there changes it everywhere. The font is [Geist](https://fonts.google.com/specimen/Geist), set in `src/app/[locale]/layout.tsx`.
 
 The background photos are in `src/photos`, and `src/lib/photos.ts` says where each one is used. To use one of the church's own, save it over the file with the same name.
 
@@ -102,7 +102,10 @@ Build new pages from these so they match:
 | `primaryButton`, `secondaryButton`, `dangerButton` in `announcements/button-styles.ts` | Buttons. One primary button per page |
 | `inputStyle`, `labelStyle`, `errorStyle` in `form-styles.ts` | Forms |
 | `<Icon name="…" />` | Small line icons, always next to words |
-| `className="band"` | A strip of color that reaches both screen edges, when it's directly inside a page |
+| `className="glass"` or `"glass-dark"` | See-through panels over a photo. `glass` has dark words, `glass-dark` has white words. Use at most four on a screen |
+| `className="card"` | A white card with a soft shadow |
+| `className="rise"` | Makes a card slide up a little as it scrolls into view |
+| `className="band"` | A strip of color that reaches both screen edges, when it's directly inside a page. Add `band-inset` for a rounded panel |
 
 Pages line up with the middle column by themselves. Keep words at the normal text size or bigger, and buttons at least as tall as these, because many members read on phones.
 

@@ -12,7 +12,7 @@ export function BackToDashboard() {
   return (
     <Link
       href="/admin"
-      className="-mt-4 mb-2 inline-flex min-h-12 items-center gap-2 justify-self-start font-bold sm:text-lg text-brand underline-offset-4 hover:underline"
+      className="-mt-4 mb-2 inline-flex min-h-12 items-center gap-2 justify-self-start font-semibold sm:text-lg text-brand underline-offset-4 hover:underline"
     >
       <Icon name="back" />
       {t("back")}

@@ -9,10 +9,10 @@ export function SiteFooter() {
   const t = useTranslations();
   const { address, phone } = churchInfo;
   return (
-    <footer className="on-dark bg-brand-dark text-white">
+    <footer className="on-dark rounded-t-[2rem] bg-linear-to-b from-brand to-brand-dark text-white">
       <div className="gutter grid gap-x-12 gap-y-6 py-10 md:grid-cols-[1fr_auto]">
         <div>
-          <p className="font-display text-2xl leading-tight font-bold">{CHURCH_NAME}</p>
+          <p className="font-display text-2xl leading-tight font-semibold">{CHURCH_NAME}</p>
           {address && (
             <p className="mt-2">
               <a href={directionsUrl(address)} className={linkStyle}>
