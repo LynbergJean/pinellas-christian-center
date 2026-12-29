@@ -13,6 +13,11 @@ type Table<Row, Insert, Update, Relationships extends unknown[] = []> = {
 export type Database = {
   public: {
     Tables: {
+      connect_messages: Table<
+        { id: string; name: string; email: string; phone: string | null; message: string; created_at: string },
+        { name: string; email: string; phone?: string | null; message: string },
+        never
+      >;
       profiles: Table<
         { id: string; full_name: string; role: Database["public"]["Enums"]["member_role"]; created_at: string },
         never,

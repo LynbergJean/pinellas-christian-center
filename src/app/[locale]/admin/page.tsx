@@ -15,7 +15,10 @@ import { photos } from "@/lib/photos";
  * calendar, add a line here and its wording under "leaders.tools" in each
  * messages file. Only list pages that are ready to use.
  */
-const tools = [{ href: "/admin/announcements", label: "announcements", icon: "announcements" }] as const;
+const tools = [
+  { href: "/admin/announcements", label: "announcements", icon: "announcements" },
+  { href: "/admin/messages", label: "messages", icon: "mail" },
+] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("leaders");

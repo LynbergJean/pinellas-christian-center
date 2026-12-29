@@ -73,6 +73,12 @@
     "loading": "Ap chaje…",
     "newAnnouncement": "Ekri yon nouvo anons",
     "tools": {
+      "messages": {
+        "title": "Mesaj yo",
+        "hint": "Li mesaj moun voye nan paj Kontakte nou.",
+        "empty": "Poko gen mesaj.",
+        "error": "Nou pa ka montre mesaj yo kounye a. Tanpri eseye ankò pita."
+      },
       "announcements": {
         "title": "Anons yo",
         "hint": "Gade, modifye oswa efase anons yo."
@@ -112,6 +118,22 @@
       "weak": "Modpas sa a twò fasil pou devine. Tanpri chwazi yon lòt.",
       "expired": "Lyen sa a pa bon ankò. Tanpri mande yon nouvo lyen.",
       "wait": "Ou eseye twòp fwa. Tann kèk minit epi eseye ankò.",
+      "failed": "Sa pa mache. Tanpri eseye ankò."
+    }
+  },
+  "connect": {
+    "intro": "Ou gen yon kesyon? Voye yon mesaj ba nou.",
+    "name": "Non",
+    "email": "Imèl",
+    "phone": "Telefòn (si ou vle)",
+    "message": "Mesaj",
+    "send": "Voye mesaj la",
+    "sending": "Ap voye…",
+    "sent": "Mèsi! Nou resevwa mesaj ou a.",
+    "errors": {
+      "name": "Tanpri ekri non ou.",
+      "email": "Tanpri ekri yon imèl ki bon.",
+      "message": "Tanpri ekri yon mesaj.",
       "failed": "Sa pa mache. Tanpri eseye ankò."
     }
   },

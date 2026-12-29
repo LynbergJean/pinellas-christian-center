@@ -73,6 +73,12 @@
     "loading": "Loading…",
     "newAnnouncement": "Write a new announcement",
     "tools": {
+      "messages": {
+        "title": "Messages",
+        "hint": "Read messages from the Connect page.",
+        "empty": "No messages yet.",
+        "error": "We can't show the messages right now. Please try again later."
+      },
       "announcements": {
         "title": "Announcements",
         "hint": "See, change or delete announcements."
@@ -112,6 +118,22 @@
       "weak": "That password is too easy to guess. Please choose another.",
       "expired": "This link doesn't work anymore. Please get a new one.",
       "wait": "Too many tries. Wait a few minutes and try again.",
+      "failed": "That didn't work. Please try again."
+    }
+  },
+  "connect": {
+    "intro": "Have a question? Send us a message.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! We got your message.",
+    "errors": {
+      "name": "Please type your name.",
+      "email": "Please type a valid email.",
+      "message": "Please type a message.",
       "failed": "That didn't work. Please try again."
     }
   },
