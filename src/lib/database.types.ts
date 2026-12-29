@@ -53,6 +53,12 @@ export type Database = {
         },
         []
       >;
+      sermons: Table<
+        { id: string; youtube_id: string; title: string; preached_on: string; created_at: string },
+        { youtube_id: string; title: string; preached_on: string },
+        { youtube_id?: string; title?: string; preached_on?: string },
+        []
+      >;
       profiles: Table<
         { id: string; full_name: string; role: Database["public"]["Enums"]["member_role"]; created_at: string },
         never,

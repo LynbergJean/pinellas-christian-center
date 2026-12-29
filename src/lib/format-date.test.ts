@@ -14,4 +14,6 @@ it("writes a day without its year", () => {
   expect(formatDay("2027-01-03", "ht")).toBe("3 janvye");
   expect(formatDay("2027-08-01", "ht")).toBe("1ye out");
   expect(formatDay("2027-01-03", "en")).toBe("January 3");
+  expect(formatDay("2027-01-03", "ht", true)).toBe("3 janvye 2027");
+  expect(formatDay("2027-01-03", "en", true)).toBe("January 3, 2027");
 });
