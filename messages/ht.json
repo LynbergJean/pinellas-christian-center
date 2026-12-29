@@ -121,7 +121,15 @@
     "email": "Imèl",
     "phone": "Telefòn (si ou vle)",
     "message": "Mesaj",
-    "send": "Voye mesaj la"
+    "send": "Voye mesaj la",
+    "sending": "Ap voye…",
+    "sent": "Mèsi! Nou resevwa mesaj ou a.",
+    "errors": {
+      "name": "Tanpri ekri non ou.",
+      "email": "Tanpri ekri yon imèl ki bon.",
+      "message": "Tanpri ekri yon mesaj.",
+      "failed": "Sa pa mache. Tanpri eseye ankò."
+    }
   },
   "comingSoon": "Paj sa a ap disponib byento.",
   "home": {

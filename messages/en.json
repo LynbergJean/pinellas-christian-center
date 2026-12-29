@@ -121,7 +121,15 @@
     "email": "Email",
     "phone": "Phone (optional)",
     "message": "Message",
-    "send": "Send message"
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! We got your message.",
+    "errors": {
+      "name": "Please type your name.",
+      "email": "Please type a valid email.",
+      "message": "Please type a message.",
+      "failed": "That didn't work. Please try again."
+    }
   },
   "comingSoon": "This page is coming soon.",
   "home": {
