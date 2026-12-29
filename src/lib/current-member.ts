@@ -1,8 +1,9 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
-/** The logged-in person's id, name and role, or null for a visitor. */
-export async function getCurrentMember() {
+/** The logged-in person's id, name and role, or null for a visitor. Looks it up once per page. */
+export const getCurrentMember = cache(async () => {
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getClaims();
   if (!auth) return null;
@@ -15,4 +16,4 @@ export async function getCurrentMember() {
   if (error) throw error;
   if (!data) return null;
   return { ...data, isStaff: data.role === "leader" || data.role === "admin" };
-}
+});

@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { AnnouncementEditor } from "@/components/announcements/announcement-editor";
-import { LeadersOnly } from "@/components/announcements/leaders-only";
+import { LeadersOnly } from "@/components/leaders-only";
 import { textsByLanguage } from "@/lib/announcement-text";
 import { getAnnouncement } from "@/lib/announcements";
 

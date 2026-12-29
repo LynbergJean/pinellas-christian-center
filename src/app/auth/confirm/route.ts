@@ -4,8 +4,8 @@ import type { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * Where the links in our emails land. The README shows the email template
- * that builds these links.
+ * Where the link in the sign-up email lands. The README shows the email
+ * template that builds it. Password links go to /reset-password instead.
  */
 export async function GET(request: NextRequest) {
   const tokenHash = request.nextUrl.searchParams.get("token_hash");
@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   if (tokenHash && type) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) redirect(type === "recovery" ? "/reset-password" : "/");
+    if (!error) redirect("/");
   }
   redirect("/login?error=link-expired");
 }
