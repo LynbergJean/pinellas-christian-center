@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <>
       <h1 className="text-3xl font-bold">{CHURCH_NAME}</h1>
-      <VisitUs />
       <LatestAnnouncements />
+      <VisitUs />
       <Giving />
     </>
   );
