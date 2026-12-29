@@ -18,6 +18,41 @@ export type Database = {
         { name: string; email: string; phone?: string | null; message: string },
         never
       >;
+      events: Table<
+        {
+          id: string;
+          title: string;
+          body: string;
+          language: string;
+          translations: Json;
+          weekday: number | null;
+          event_date: string | null;
+          start_time: string;
+          end_time: string | null;
+          created_at: string;
+        },
+        {
+          title: string;
+          body?: string;
+          language?: string;
+          translations?: Json;
+          weekday?: number | null;
+          event_date?: string | null;
+          start_time: string;
+          end_time?: string | null;
+        },
+        {
+          title?: string;
+          body?: string;
+          language?: string;
+          translations?: Json;
+          weekday?: number | null;
+          event_date?: string | null;
+          start_time?: string;
+          end_time?: string | null;
+        },
+        []
+      >;
       profiles: Table<
         { id: string; full_name: string; role: Database["public"]["Enums"]["member_role"]; created_at: string },
         never,

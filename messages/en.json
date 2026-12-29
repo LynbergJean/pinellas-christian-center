@@ -67,6 +67,59 @@
       "failed": "That didn't work. Please try again."
     }
   },
+  "calendar": {
+    "title": "This week",
+    "hint": "What's happening from Sunday to Sunday.",
+    "loading": "Loading the calendar…",
+    "empty": "Nothing is on the calendar this week yet.",
+    "error": "We can't show the calendar right now. Please try again later.",
+    "today": "Today",
+    "nothing": "Nothing planned",
+    "onlyIn": {
+      "ht": "Written in Kreyòl only.",
+      "en": "Written in English only."
+    }
+  },
+  "calendarEditor": {
+    "loading": "Loading…",
+    "manage": "Calendar",
+    "new": "Add an event",
+    "editTitle": "Change the event",
+    "weekly": "Every week",
+    "weeklyEmpty": "No weekly events yet.",
+    "once": "One time only",
+    "onceEmpty": "No one-time events coming up.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this event? You can't get it back.",
+    "confirmDeleteWeekly": "Delete this event from every week? You can't get it back.",
+    "when": "When is it?",
+    "day": "Day",
+    "date": "Date",
+    "start": "Starts at",
+    "end": "Ends at (optional)",
+    "what": "What is it?",
+    "languageHint": "Write it in both languages if you can. You can leave one empty.",
+    "name": "Name of the event",
+    "details": "Details (optional)",
+    "detailsHint": "For example, the place or who it's for.",
+    "publish": "Add to the calendar",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "done": "Done! It's on the calendar.",
+    "seeOnSite": "See it on the site",
+    "back": "Back to the calendar",
+    "errors": {
+      "title": "Please write the name of the event.",
+      "date": "Please choose the date.",
+      "past": "That date has already passed. Please choose another one.",
+      "start": "Please choose the time it starts.",
+      "end": "The end time has to be after the start time.",
+      "login": "You've been logged out. Please log in and try again.",
+      "failed": "That didn't work. Please try again."
+    }
+  },
   "leaders": {
     "title": "Leaders' page",
     "hello": "Hello, {name}!",
@@ -82,6 +135,10 @@
       "announcements": {
         "title": "Announcements",
         "hint": "See, change or delete announcements."
+      },
+      "calendar": {
+        "title": "Calendar",
+        "hint": "Add, change, or delete what's happening each week."
       }
     },
     "back": "Back to the leaders' page",
