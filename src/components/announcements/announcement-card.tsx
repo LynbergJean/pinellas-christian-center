@@ -20,7 +20,7 @@ export function AnnouncementCard({
     <article className="rounded-lg border-2 border-line p-4 sm:p-6">
       <p>{formatDate(announcement.created_at, locale)}</p>
       <div lang={text.language}>
-        <Heading className="mt-1 text-2xl leading-tight font-bold wrap-anywhere">{text.title}</Heading>
+        <Heading className="mt-1 text-xl leading-tight font-bold wrap-anywhere">{text.title}</Heading>
         {text.body && <p className="mt-3 text-lg whitespace-pre-line wrap-anywhere">{text.body}</p>}
       </div>
       {text.language !== locale && <p className="mt-3 italic">{t(`onlyIn.${text.language}`)}</p>}
