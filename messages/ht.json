@@ -1,0 +1,26 @@
+{
+  "site": {
+    "description": "Nouvèl, sèvis ak evènman nan Pinellas Christian Center"
+  },
+  "layout": {
+    "skipToContent": "Ale nan kontni prensipal la",
+    "menu": "Meni",
+    "language": "Lang"
+  },
+  "nav": {
+    "home": "Akèy",
+    "sermons": "Predikasyon",
+    "events": "Evènman",
+    "staff": "Ekip nou",
+    "connect": "Kontakte nou"
+  },
+  "announcements": {
+    "loading": "Anons yo ap chaje…",
+    "empty": "Poko gen anons."
+  },
+  "comingSoon": "Paj sa a ap disponib byento.",
+  "notFound": {
+    "title": "Nou pa jwenn paj sa a",
+    "backHome": "Ale sou paj akèy la"
+  }
+}

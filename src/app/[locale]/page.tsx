@@ -1,22 +1,27 @@
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { CHURCH_NAME } from "@/lib/church";
 import { listAnnouncements } from "@/lib/announcements";
 
 // Placeholder that proves the backend works. Replace it with the real design.
 export default function Home() {
+  const t = useTranslations("announcements");
   return (
-    <main className="mx-auto w-full max-w-2xl p-6 text-xl">
-      <h1 className="text-3xl font-bold">Pinellas Christian Center</h1>
-      <Suspense fallback={<p className="mt-6">Loading announcements…</p>}>
+    <>
+      <h1 className="text-3xl font-bold">{CHURCH_NAME}</h1>
+      <Suspense fallback={<p className="mt-6">{t("loading")}</p>}>
         <Announcements />
       </Suspense>
-    </main>
+    </>
   );
 }
 
 async function Announcements() {
+  const t = await getTranslations("announcements");
   const { announcements, error } = await listAnnouncements({ status: "published" });
   if (error) throw error;
-  if (announcements.length === 0) return <p className="mt-6">No announcements yet.</p>;
+  if (announcements.length === 0) return <p className="mt-6">{t("empty")}</p>;
 
   return (
     <ul>
