@@ -118,10 +118,10 @@
   "comingSoon": "This page is coming soon.",
   "home": {
     "welcome": "Welcome to {church}",
-    "intro": "Read the church's announcements, find service times, and see how to reach us.",
+    "intro": "An Assemblies of God church in St. Petersburg, Florida.",
     "readAnnouncements": "Read announcements",
+    "explore": "Get to know us",
     "visit": "Visit us",
-    "visitSoon": "Our service times, address and phone number are coming soon.",
     "serviceTimes": "Service times",
     "serviceTimesSoon": "Service times are coming soon.",
     "address": "Address",

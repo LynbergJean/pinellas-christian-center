@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { churchInfo } from "@/lib/church";
+import { photos } from "@/lib/photos";
+import { BackgroundPhoto } from "./background-photo";
 import { CopyButton } from "./copy-button";
 
 /** How to give with Zelle, step by step. */
@@ -14,13 +16,17 @@ export function Giving() {
   ];
 
   return (
-    <section aria-labelledby="giving" className="pt-12 sm:pt-16">
+    <section
+      aria-labelledby="giving"
+      className="band band-end on-dark relative isolate flex flex-col justify-center pt-60 pb-14 text-white md:min-h-120 md:py-24"
+    >
+      <BackgroundPhoto photo={photos.giving} shade={zelle ? "all" : "words"} />
       <h2 id="giving" className="text-4xl leading-tight font-bold sm:text-5xl">
         {t("title")}
       </h2>
       {zelle && steps ? (
         <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
-          <div className="self-start rounded-xl bg-guava-soft p-6 sm:p-8">
+          <div className="self-start rounded-xl bg-white p-6 text-ink sm:p-8">
             <p className="text-lg">{t("sendTo")}</p>
             <p className="mt-1 text-2xl leading-snug font-bold wrap-anywhere">{zelle.sendTo}</p>
             <CopyButton text={zelle.sendTo} />
@@ -30,7 +36,7 @@ export function Giving() {
               <li key={step} className="flex gap-4 text-lg">
                 <span
                   aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-guava-deep font-display text-xl font-bold text-white"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sun font-display text-xl font-bold text-ink"
                 >
                   {index + 1}
                 </span>
@@ -40,7 +46,7 @@ export function Giving() {
           </ol>
         </div>
       ) : (
-        <p className="mt-4 max-w-prose text-xl">{t("soon")}</p>
+        <p className="mt-4 max-w-md text-xl">{t("soon")}</p>
       )}
     </section>
   );

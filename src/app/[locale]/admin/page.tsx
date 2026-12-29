@@ -8,6 +8,7 @@ import { LeadersOnly } from "@/components/leaders-only";
 import { PageHeader } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import { getCurrentMember } from "@/lib/current-member";
+import { photos } from "@/lib/photos";
 
 /**
  * What the pastor can manage, in order. To add something, such as the
@@ -25,7 +26,7 @@ export default function DashboardPage() {
   const t = useTranslations("leaders");
   return (
     <>
-      <PageHeader title={t("title")}>
+      <PageHeader title={t("title")} photo={photos.connect}>
         {/* Holds its line while the name loads, so the page doesn't jump. */}
         <p className="min-h-[1.5em]">
           <Suspense>

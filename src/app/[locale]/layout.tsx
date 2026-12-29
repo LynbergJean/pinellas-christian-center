@@ -16,7 +16,7 @@ const atkinson = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false, // Next.js has no size data for this font yet.
 });
 
-// For headings. Its round shapes echo the drawn block wall.
+// For headings.
 const gabarito = Gabarito({
   variable: "--font-gabarito",
   subsets: ["latin"],

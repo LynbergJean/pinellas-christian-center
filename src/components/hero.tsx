@@ -1,21 +1,26 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CHURCH_NAME } from "@/lib/church";
+import { CHURCH_NAME, churchInfo, directionsUrl, phoneUrl } from "@/lib/church";
+import { photos } from "@/lib/photos";
 import { outlineOnBrandButton, sunButton } from "./announcements/button-styles";
-import { BlockWall } from "./block-wall";
+import { BackgroundPhoto } from "./background-photo";
+import { Icon } from "./icon";
 
-/** The top of the home page: a welcome, and the two things most people come for. */
+const factStyle = "flex min-h-14 items-center gap-3 py-2 text-lg font-bold underline-offset-4 hover:underline";
+
+/** The top of the home page: a welcome over a big photo, with the address and phone along the bottom. */
 export function Hero() {
   const t = useTranslations("home");
+  const { address, phone } = churchInfo;
   return (
-    <section className="band band-top on-dark relative overflow-hidden bg-brand text-white">
-      <BlockWall cols={9} rows={6} crossAt={4} className="-mx-4 block w-[calc(100%+2rem)] max-w-none md:hidden" />
-      <div className="py-8 md:flex md:min-h-136 md:w-[54%] md:flex-col md:justify-center md:py-16 md:pr-8">
-        <h1 className="text-[clamp(2.1rem,5.2vw,3.9rem)] leading-[1.05] font-extrabold tracking-tight">
+    <section className="band band-top on-dark relative isolate flex min-h-[min(82svh,52rem)] flex-col bg-brand-dark text-white">
+      <BackgroundPhoto photo={photos.hero} shade="wordsRight" isFirst className="bottom-auto h-[28rem] md:bottom-0 md:h-auto" />
+      <div className="flex grow flex-col justify-end pt-76 pb-10 md:ml-auto md:w-[48%] md:justify-center md:py-20">
+        <h1 className="text-[clamp(2.4rem,5vw,3.75rem)] leading-none font-extrabold tracking-tight">
           {t("welcome", { church: CHURCH_NAME })}
         </h1>
-        <p className="mt-4 max-w-md text-xl leading-snug">{t("intro")}</p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <p className="mt-5 max-w-md text-xl leading-snug">{t("intro")}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/announcements" className={sunButton}>
             {t("readAnnouncements")}
           </Link>
@@ -24,12 +29,26 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <BlockWall
-        cols={12}
-        rows={6}
-        crossAt={2}
-        className="absolute inset-y-0 right-0 hidden h-full w-[44%] md:block"
-      />
+      {(address || phone) && (
+        <ul className="grid border-t border-white/35 py-2 md:flex md:justify-end md:gap-12">
+          {address && (
+            <li>
+              <a href={directionsUrl(address)} className={factStyle}>
+                <Icon name="pin" className="size-7 text-sun" />
+                <span className="text-balance">{address}</span>
+              </a>
+            </li>
+          )}
+          {phone && (
+            <li>
+              <a href={phoneUrl(phone)} className={factStyle}>
+                <Icon name="phone" className="size-7 text-sun" />
+                {phone}
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
     </section>
   );
 }

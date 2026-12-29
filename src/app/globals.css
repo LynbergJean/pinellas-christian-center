@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 /*
- * The site's colors. Change one here and it changes everywhere, including the
- * drawn wall. Use them as Tailwind classes: bg-brand, text-ink, border-line.
+ * The site's colors. Change one here and it changes everywhere. Use them as Tailwind classes: bg-brand, text-ink, border-line.
  *
  * White text goes on brand, brand-dark, guava-deep and danger.
  * Dark text (text-ink) goes on white, brand-soft, guava-soft, sun and guava.
@@ -83,17 +82,5 @@
   }
   .band-end {
     margin-bottom: -4rem;
-  }
-}
-
-/* The cross in the home page's wall fills with light once, as the page opens. */
-@media (prefers-reduced-motion: no-preference) {
-  .wall-light {
-    animation: wall-light 1.4s ease-out;
-  }
-  @keyframes wall-light {
-    from {
-      opacity: 0;
-    }
   }
 }

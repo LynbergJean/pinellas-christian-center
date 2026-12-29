@@ -78,13 +78,27 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 
 ## The look
 
-The drawn wall is made of pierced concrete blocks, which Haiti and Florida share. On the home page, sunlight comes through it in the shape of a cross. Colors are at the top of `src/app/globals.css`, and changing one there changes it everywhere.
+Colors are at the top of `src/app/globals.css`, and changing one there changes it everywhere.
+
+The background photos are in `src/photos`, and `src/lib/photos.ts` says where each one is used. To use one of the church's own, save it over the file with the same name.
+
+The photos there now are free ones from [Unsplash](https://unsplash.com/license). None of them show the church or its members:
+
+| File | Shows | By |
+|---|---|---|
+| `hero.jpg` | A Bible on a dock at sunrise | [Aaron Burden](https://unsplash.com/photos/book-on-top-of-table-and-body-of-water-535Npq1wFG8) |
+| `visit.jpg` | St. Petersburg from the St. Pete Pier | [AK](https://unsplash.com/photos/a-view-of-a-city-from-across-the-water-b4p0J9klUoc) |
+| `sermons.jpg` | Hands holding a Bible | [Rod Long](https://unsplash.com/photos/persons-hand-holding-book-page-DRgrzQQsJDA) |
+| `events.jpg` | Raised hands under a light | [Edwin Andrade](https://unsplash.com/photos/group-of-people-waving-their-hands-6liebVeAfrY) |
+| `connect.jpg` | A waterfront walkway with palm trees | [Marcus Urbenz](https://unsplash.com/photos/white-wooden-dock-on-body-of-water-during-daytime-0KYw9Q2mX0Y) |
+| `giving.jpg` | Boats in a harbor | [adam roye](https://unsplash.com/photos/sailboats-and-yachts-docked-in-a-harbor-with-city-skyline-1_jHT6KbqXE) |
 
 Build new pages from these so they match:
 
 | Piece | Use it for |
 |---|---|
-| `<PageHeader title="…">` | The blue band at the top of a page |
+| `<PageHeader title="…" photo={photos.events}>` | The photo and title at the top of a page |
+| `<BackgroundPhoto>` | A photo behind words, with shading so they stay readable |
 | `primaryButton`, `secondaryButton`, `dangerButton` in `announcements/button-styles.ts` | Buttons. One primary button per page |
 | `inputStyle`, `labelStyle`, `errorStyle` in `form-styles.ts` | Forms |
 | `<Icon name="…" />` | Small line icons, always next to words |
