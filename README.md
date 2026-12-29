@@ -59,7 +59,8 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | Path | What it does |
 |---|---|
 | `src/app/[locale]/` | The pages. `layout.tsx` is the frame around all of them |
-| `src/components/` | Header, menu tabs, language button, footer |
+| `src/components/` | Header, menu, language button, footer, and the shared pieces under [The look](#the-look) |
+| `src/components/menu-list.ts` | The menu's tabs, in order |
 | `src/components/auth/` | Login, forgotten password, and log out |
 | `src/components/announcements/` | Showing, writing, and deleting announcements |
 | `src/lib/church.ts` | The church's address, phone, service times, and Zelle. Fill these in before launch |
@@ -74,6 +75,22 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | `src/lib/auth-actions.ts` | Logging in and out, and changing a forgotten password |
 | `src/lib/current-member.ts` | Who is logged in, and their role |
 | `src/lib/supabase/` | `client.ts` for the browser, `server.ts` for the server |
+
+## The look
+
+The drawn wall is made of pierced concrete blocks, which Haiti and Florida share. On the home page, sunlight comes through it in the shape of a cross. Colors are at the top of `src/app/globals.css`, and changing one there changes it everywhere.
+
+Build new pages from these so they match:
+
+| Piece | Use it for |
+|---|---|
+| `<PageHeader title="…">` | The blue band at the top of a page |
+| `primaryButton`, `secondaryButton`, `dangerButton` in `announcements/button-styles.ts` | Buttons. One primary button per page |
+| `inputStyle`, `labelStyle`, `errorStyle` in `form-styles.ts` | Forms |
+| `<Icon name="…" />` | Small line icons, always next to words |
+| `className="band"` | A strip of color that reaches both screen edges, when it's directly inside a page |
+
+Pages line up with the middle column by themselves. Keep words at the normal text size or bigger, and buttons at least as tall as these, because many members read on phones.
 
 ## Pages and languages
 
@@ -101,7 +118,7 @@ This covers the site's own wording. The pastor writes each post in Kreyòl, Engl
 
 | Page | What it does |
 |---|---|
-| `/` | The 3 newest announcements |
+| `/` | The 3 newest announcements, with the newest one biggest |
 | `/announcements` | The 50 newest |
 | `/admin/announcements` | For leaders: add, edit, and delete |
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Gabarito } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
@@ -14,6 +14,13 @@ const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   fallback: ["Arial", "sans-serif"],
   adjustFontFallback: false, // Next.js has no size data for this font yet.
+});
+
+// For headings. Its round shapes echo the drawn block wall.
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
+  subsets: ["latin"],
+  weight: ["700", "800"],
 });
 
 export function generateStaticParams() {
@@ -36,7 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
   const contentId = `content-${locale}`;
 
   return (
-    <html lang={locale} className={atkinson.variable}>
+    <html lang={locale} className={`${atkinson.variable} ${gabarito.variable}`}>
       <body className="flex min-h-dvh flex-col bg-white font-sans text-ink antialiased">
         <NextIntlClientProvider>
           <a
@@ -46,7 +53,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             {t("skipToContent")}
           </a>
           <SiteHeader />
-          <main id={contentId} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+          <main id={contentId} className="page w-full flex-1">
             {children}
           </main>
           <SiteFooter />

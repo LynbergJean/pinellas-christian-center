@@ -17,7 +17,7 @@ export function MediaPlayer({ kind, url }: Props) {
       preload="metadata"
       src={`${url}#t=0.1`} // iPhones show a blank box unless we point at a frame
       aria-label={t("video")}
-      className="max-h-[70vh] w-full rounded-lg bg-black"
+      className="max-h-[70vh] w-full rounded-lg bg-ink"
     />
   );
 }

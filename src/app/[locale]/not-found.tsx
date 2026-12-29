@@ -1,13 +1,15 @@
 import { useTranslations } from "next-intl";
+import { primaryButton } from "@/components/announcements/button-styles";
+import { PageHeader } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 
 export default function NotFound() {
   const t = useTranslations("notFound");
   return (
     <>
-      <h1 className="text-3xl font-bold">{t("title")}</h1>
-      <p className="mt-4">
-        <Link href="/" className="font-bold text-brand underline">
+      <PageHeader title={t("title")} />
+      <p>
+        <Link href="/" className={`${primaryButton} w-full sm:w-auto`}>
           {t("backHome")}
         </Link>
       </p>

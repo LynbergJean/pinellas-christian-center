@@ -13,7 +13,7 @@ export default function ManageAnnouncementsPage() {
   const t = useTranslations("announcementEditor");
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold">{t("manage")}</h1>
+      <h1 className="mb-8 text-4xl leading-tight font-bold sm:text-5xl">{t("manage")}</h1>
       <LeadersOnly>
         <AnnouncementManager />
       </LeadersOnly>

@@ -1,32 +1,46 @@
 import { useTranslations } from "next-intl";
 import { churchInfo } from "@/lib/church";
 import { CopyButton } from "./copy-button";
-import { InfoComingSoon } from "./info-coming-soon";
 
 /** How to give with Zelle, step by step. */
 export function Giving() {
   const t = useTranslations("giving");
   const { zelle } = churchInfo;
+  const steps = zelle && [
+    t("openBank"),
+    t("enter", { sendTo: zelle.sendTo }),
+    t("checkName", { accountName: zelle.accountName }),
+    t("send"),
+  ];
 
   return (
-    <section aria-labelledby="giving" className="mt-10 rounded-lg bg-brand-soft p-4 sm:p-6">
-      <h2 id="giving" className="mb-3 text-2xl font-bold">
+    <section aria-labelledby="giving" className="pt-12 sm:pt-16">
+      <h2 id="giving" className="text-4xl leading-tight font-bold sm:text-5xl">
         {t("title")}
       </h2>
-      {zelle ? (
-        <>
-          <p>{t("sendTo")}</p>
-          <p className="text-xl font-bold wrap-anywhere">{zelle.sendTo}</p>
-          <CopyButton text={zelle.sendTo} />
-          <ol className="mt-6 list-decimal space-y-3 pl-6">
-            <li>{t("openBank")}</li>
-            <li>{t("enter", { sendTo: zelle.sendTo })}</li>
-            <li>{t("checkName", { accountName: zelle.accountName })}</li>
-            <li>{t("send")}</li>
+      {zelle && steps ? (
+        <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
+          <div className="self-start rounded-xl bg-guava-soft p-6 sm:p-8">
+            <p className="text-lg">{t("sendTo")}</p>
+            <p className="mt-1 text-2xl leading-snug font-bold wrap-anywhere">{zelle.sendTo}</p>
+            <CopyButton text={zelle.sendTo} />
+          </div>
+          <ol className="space-y-5">
+            {steps.map((step, index) => (
+              <li key={step} className="flex gap-4 text-lg">
+                <span
+                  aria-hidden="true"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-guava-deep font-display text-xl font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <span className="min-w-0 pt-1 wrap-anywhere">{step}</span>
+              </li>
+            ))}
           </ol>
-        </>
+        </div>
       ) : (
-        <InfoComingSoon>{t("soon")}</InfoComingSoon>
+        <p className="mt-4 max-w-prose text-xl">{t("soon")}</p>
       )}
     </section>
   );

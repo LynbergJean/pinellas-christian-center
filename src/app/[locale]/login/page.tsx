@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { AuthPage } from "@/components/auth/auth-page";
 import { LoginForm } from "@/components/auth/login-form";
+import { errorStyle } from "@/components/form-styles";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentMember } from "@/lib/current-member";
 
@@ -17,13 +19,11 @@ export default function LoginPage({ searchParams }: Props) {
   const t = useTranslations("auth");
   const tLeaders = useTranslations("leaders");
   return (
-    <>
-      <h1 className="text-3xl font-bold">{t("logIn")}</h1>
-      <p className="mt-2 text-lg">{t("logInHint")}</p>
-      <Suspense fallback={<p className="mt-6">{tLeaders("loading")}</p>}>
+    <AuthPage title={t("logIn")} hint={t("logInHint")}>
+      <Suspense fallback={<p className="text-lg">{tLeaders("loading")}</p>}>
         <FormUnlessLoggedIn searchParams={searchParams} />
       </Suspense>
-    </>
+    </AuthPage>
   );
 }
 
@@ -34,7 +34,7 @@ async function FormUnlessLoggedIn({ searchParams }: { searchParams: Props["searc
   return (
     <>
       {/* From src/app/auth/confirm. */}
-      {error === "link-expired" && <p className="mt-6 text-lg font-bold">{t("errors.expired")}</p>}
+      {error === "link-expired" && <p className={`mb-6 ${errorStyle}`}>{t("errors.expired")}</p>}
       <LoginForm />
     </>
   );

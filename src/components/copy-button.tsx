@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { primaryButton } from "./announcements/button-styles";
+import { Icon } from "./icon";
 
 /** Copies text, and says whether it worked. */
 export function CopyButton({ text }: { text: string }) {
@@ -18,15 +20,14 @@ export function CopyButton({ text }: { text: string }) {
   }
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-      <button
-        type="button"
-        onClick={copy}
-        className="min-h-12 cursor-pointer rounded-lg bg-brand px-6 font-bold text-white hover:underline"
-      >
+    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <button type="button" onClick={copy} className={primaryButton}>
+        <Icon name={result === "done" ? "check" : "copy"} />
         {t("button")}
       </button>
-      <p role="status">{result && t(result)}</p>
+      <p role="status" className="text-lg font-bold">
+        {result && t(result)}
+      </p>
     </div>
   );
 }
