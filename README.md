@@ -2,7 +2,7 @@
 
 The church's announcements website. Anyone can read announcements. Leaders post them, with videos and voice notes if they like. Members can make an account, join groups, and submit posts for approval.
 
-The database, permissions, API, site layout, and announcements work. The login page and the other tabs are still to be built.
+The database, permissions, API, site layout, announcements, and the leaders' login and dashboard work. Member sign-up and the other tabs are still to be built.
 
 Built with [Next.js](https://nextjs.org/docs), [Supabase](https://supabase.com/docs) (database, logins, file storage), and Vercel for hosting.
 
@@ -19,14 +19,16 @@ You need Node.js 22 or newer.
    npx supabase link --project-ref YOUR_PROJECT_REF
    npx supabase db push
    ```
-3. In the dashboard under **Authentication**, set the Site URL to `http://localhost:3000`, then change the link in two email templates:
-   - Confirm sign up: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
-   - Reset password: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`
+3. In the dashboard under **Authentication**, set the Site URL to `http://localhost:3000`, then change two email templates. New free projects can only do this after [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) is set up:
+   - Confirm sign up: change the link to `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
+   - Reset password: paste in all of `supabase/templates/recovery.html`, with the subject `Nouvo modpas / New password`. Forgotten passwords don't work without this.
 4. Add the first admin. Create a user under **Authentication → Users**, then run this in the SQL editor:
    ```sql
    update public.profiles set role = 'admin'
    where id = (select id from auth.users where email = 'you@example.com');
    ```
+
+5. Add the pastor the same way, but with `role = 'leader'`. To greet the pastor by name on the dashboard, set `full_name` in the same `update`. The pastor can then choose a password with "I forgot my password".
 
 **On each computer:**
 
@@ -58,6 +60,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 |---|---|
 | `src/app/[locale]/` | The pages. `layout.tsx` is the frame around all of them |
 | `src/components/` | Header, menu tabs, language button, footer |
+| `src/components/auth/` | Login, forgotten password, and log out |
 | `src/components/announcements/` | Showing, writing, and deleting announcements |
 | `src/lib/church.ts` | The church's address, phone, service times, and Zelle. Fill these in before launch |
 | `src/app/globals.css` | The site's colors and text size |
@@ -66,8 +69,9 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 | `supabase/migrations/` | Tables and permission rules. To change the database, add a file with `npx supabase migration new name`. Don't edit one that has been pushed. |
 | `supabase/tests/` | Tests for the permission rules |
 | `src/app/api/announcements/` | List, create, edit, approve, delete |
-| `src/app/auth/confirm/` | Handles links in sign-up and password emails |
+| `src/app/auth/confirm/` | Handles the link in the sign-up email |
 | `src/lib/upload-media.ts` | Uploads a voice note or video from the browser |
+| `src/lib/auth-actions.ts` | Logging in and out, and changing a forgotten password |
 | `src/lib/current-member.ts` | Who is logged in, and their role |
 | `src/lib/supabase/` | `client.ts` for the browser, `server.ts` for the server |
 
@@ -101,7 +105,22 @@ This covers the site's own wording. The pastor writes each post in Kreyòl, Engl
 | `/announcements` | The 50 newest |
 | `/admin/announcements` | For leaders: add, edit, and delete |
 
-**For the dashboard:** link to `/admin/announcements`, or put `<AnnouncementManager />` on the dashboard inside `<LeadersOnly>`. People who aren't logged in as a leader only see a message for now. Once there's a login page, link to it from `src/components/announcements/leaders-only.tsx`.
+## Leaders' pages
+
+Leaders get in from the link at the bottom of every page. They stay logged in on that device until they log out.
+
+| Page | What it does |
+|---|---|
+| `/login` | Log in |
+| `/forgot-password` | Sends an email with a link |
+| `/reset-password` | Where that link goes, to choose a new password |
+| `/admin` | The dashboard |
+
+**To add something to the dashboard,** such as the calendar:
+
+1. Make its page in `src/app/[locale]/admin/`, with its contents inside `<LeadersOnly>`.
+2. Add a line to `tools` in `src/app/[locale]/admin/page.tsx`.
+3. Add its wording under `leaders.tools` in both messages files.
 
 ## API
 
@@ -132,7 +151,7 @@ This covers the site's own wording. The pastor writes each post in Kreyòl, Engl
 
 Categories are `general`, `service`, `event`, `birthday`, and `rehearsal`. A `groupId` of `null` means the post is for everyone.
 
-For logging in, call Supabase from the browser: `signUp`, `signInWithPassword`, and `signOut` on `createClient().auth`. Pass the person's name to `signUp` as `options.data.full_name`.
+Logging in and out is in `src/lib/auth-actions.ts`. There's no sign-up page yet. When you build it, pass the person's name to `signUp` as `options.data.full_name`.
 
 ## Videos and voice notes
 
@@ -153,6 +172,6 @@ npx supabase test db    # permission rules; needs Docker and `npx supabase start
 
 ## Before real members use it
 
-- **Email:** Supabase's built-in email only reaches your own team, at 2 messages an hour. Set up [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) or nobody can confirm an account.
+- **Email:** Supabase's built-in email only reaches your own team, at 2 messages an hour. Set up [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) or nobody can confirm an account or replace a forgotten password.
 - **Free plan:** it has 1 GB of file storage, and the project pauses after a week without use. Check [current limits](https://supabase.com/pricing).
 - **Site URL:** change it in Supabase to the live address.

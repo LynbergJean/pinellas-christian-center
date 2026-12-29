@@ -5,7 +5,8 @@
   "layout": {
     "skipToContent": "Skip to main content",
     "menu": "Menu",
-    "language": "Language"
+    "language": "Language",
+    "leadersLink": "For church leaders"
   },
   "nav": {
     "home": "Home",
@@ -31,7 +32,6 @@
     }
   },
   "announcementEditor": {
-    "leadersOnly": "This page is for church leaders. Please log in first.",
     "loading": "Loading…",
     "manage": "Announcements",
     "new": "New announcement",
@@ -64,6 +64,54 @@
       "count": "You can add up to 5 voice notes, videos and links.",
       "instagram": "That isn't a link to an Instagram post or reel. Please copy it again.",
       "login": "You are logged out. Please log in and try again.",
+      "failed": "That didn't work. Please try again."
+    }
+  },
+  "leaders": {
+    "title": "Leaders' page",
+    "hello": "Hello, {name}!",
+    "loading": "Loading…",
+    "newAnnouncement": "Write a new announcement",
+    "tools": {
+      "announcements": {
+        "title": "Announcements",
+        "hint": "See, change or delete announcements."
+      }
+    },
+    "back": "Back to the leaders' page",
+    "notLeader": "Your account can't use this page. Ask a church leader to help you.",
+    "logOut": "Log out",
+    "loggingOut": "Logging out…"
+  },
+  "auth": {
+    "logIn": "Log in",
+    "logInHint": "This page is for church leaders.",
+    "loggingIn": "Logging in…",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgot": "I forgot my password",
+    "backToLogIn": "Back to log in",
+    "forgotTitle": "Forgot your password?",
+    "forgotHint": "Type your email. We'll send you a link to choose a new password.",
+    "sendLink": "Send the link",
+    "sending": "Sending…",
+    "sent": "Check your email. If that email has an account, you'll get a link in a few minutes. If you don't see it, look in Spam.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "newPasswordHint": "Use at least 8 letters or numbers.",
+    "savePassword": "Save password",
+    "saving": "Saving…",
+    "getNewLink": "Get a new link",
+    "errors": {
+      "email": "Please type your email.",
+      "password": "Please type your password.",
+      "wrong": "The email or password isn't right. Check them and try again.",
+      "short": "That password is too short. Use at least 8 letters or numbers.",
+      "weak": "That password is too easy to guess. Please choose another.",
+      "expired": "This link doesn't work anymore. Please get a new one.",
+      "wait": "Too many tries. Wait a few minutes and try again.",
       "failed": "That didn't work. Please try again."
     }
   },
