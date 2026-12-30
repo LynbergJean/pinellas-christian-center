@@ -54,9 +54,9 @@ export type Database = {
         []
       >;
       sermons: Table<
-        { id: string; youtube_id: string; title: string; preached_on: string; created_at: string },
-        { youtube_id: string; title: string; preached_on: string },
-        { youtube_id?: string; title?: string; preached_on?: string },
+        { id: string; youtube_id: string | null; link: string | null; title: string; preached_on: string; created_at: string },
+        { youtube_id?: string | null; link?: string | null; title: string; preached_on: string },
+        { youtube_id?: string | null; link?: string | null; title?: string; preached_on?: string },
         []
       >;
       profiles: Table<

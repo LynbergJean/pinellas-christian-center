@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(50);
+select plan(54);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.com', '{"full_name":"Test Admin"}'),
@@ -110,6 +110,11 @@ select is((select count(*) from events), 1::bigint, 'leader deletes an event');
 select lives_ok($$ insert into sermons (youtube_id, title, preached_on) values ('aB3_-6789xY', 'Hope', '2026-12-27') $$, 'leader adds a sermon');
 select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('aB3_-6789xY', 'Again', '2026-12-27') $$, '23505', null, 'a video is added only once');
 select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('https://x.co', 'Link', '2026-12-27') $$, '23514', null, 'a sermon needs a YouTube video id');
+select throws_ok($$ insert into sermons (title, preached_on) values ('Nothing', '2026-12-27') $$, '23514', null, 'a video needs a link');
+select throws_ok($$ insert into sermons (youtube_id, link, title, preached_on) values ('ddddddddddd', 'https://vimeo.com/1', 'Both', '2026-12-27') $$, '23514', null, 'a video has one link, not two');
+select throws_ok($$ insert into sermons (link, title, preached_on) values ('javascript:alert(1)', 'Trick', '2026-12-27') $$, '23514', null, 'a link has to be a web address');
+select lives_ok($$ insert into sermons (link, title, preached_on) values ('https://www.facebook.com/reel/1', 'Hope', '2026-12-27') $$, 'leader adds a link from another site');
+delete from sermons where link is not null;
 select pg_temp.act_as('other');
 select throws_ok($$ insert into sermons (youtube_id, title, preached_on) values ('bbbbbbbbbbb', 'Sneaky', '2026-12-27') $$, '42501', null, 'member cannot add sermons');
 update sermons set title = 'Changed';

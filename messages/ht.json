@@ -10,7 +10,7 @@
   },
   "nav": {
     "home": "Akèy",
-    "sermons": "Predikasyon",
+    "videos": "Videyo",
     "events": "Evènman",
     "staff": "Ekip nou",
     "connect": "Kontakte nou"
@@ -120,34 +120,34 @@
       "failed": "Sa pa mache. Tanpri eseye ankò."
     }
   },
-  "sermons": {
-    "loading": "Predikasyon yo ap chaje…",
-    "empty": "Poko gen predikasyon.",
-    "error": "Nou pa ka montre predikasyon yo kounye a. Tanpri eseye ankò pita.",
-    "onYoutube": "Gade l sou YouTube"
+  "videos": {
+    "loading": "Videyo yo ap chaje…",
+    "empty": "Poko gen videyo.",
+    "error": "Nou pa ka montre videyo yo kounye a. Tanpri eseye ankò pita.",
+    "watchOn": "Gade l sou {site}"
   },
-  "sermonEditor": {
-    "manage": "Predikasyon yo",
-    "new": "Ajoute yon predikasyon",
-    "editTitle": "Modifye predikasyon an",
+  "videoEditor": {
+    "manage": "Videyo yo",
+    "new": "Ajoute yon videyo",
+    "editTitle": "Modifye videyo a",
     "edit": "Modifye",
-    "confirmDelete": "Èske ou vle retire predikasyon sa a sou sit la? Videyo a ap rete sou YouTube.",
-    "link": "Lyen YouTube",
-    "linkHint": "Sou YouTube, louvri videyo a, peze Pataje, epi Kopye lyen. Kole l la a.",
+    "confirmDelete": "Èske ou vle retire videyo sa a sou sit la? L ap rete kote l te pibliye a.",
+    "link": "Lyen videyo a",
+    "linkHint": "Sou YouTube oswa Facebook, louvri videyo a, peze Pataje, epi Kopye lyen. Kole l la a. Sou Facebook, videyo a dwe Piblik.",
     "looking": "N ap chèche videyo a…",
     "preview": "Videyo a",
     "title": "Tit",
-    "titleHint": "Nou pran tit la sou YouTube. Ou ka chanje l.",
-    "date": "Dat predikasyon an",
+    "titleHint": "Nou mete tit la pou videyo YouTube yo. Pou lòt lyen, tanpri ekri youn.",
+    "date": "Dat",
     "publish": "Mete l sou sit la",
     "save": "Anrejistre chanjman yo",
     "cancel": "Anile",
     "saving": "Ap anrejistre…",
-    "done": "Fini! Predikasyon an sou sit la.",
+    "done": "Fini! Videyo a sou sit la.",
     "seeOnSite": "Gade l sou sit la",
-    "back": "Retounen nan predikasyon yo",
+    "back": "Retounen nan videyo yo",
     "errors": {
-      "link": "Sa a se pa lyen yon videyo YouTube. Tanpri kopye l ankò.",
+      "link": "Sa a se pa lyen yon videyo. Tanpri kopye l ankò.",
       "unavailable": "Nou pa ka montre videyo sa a. Petèt li prive oswa li efase. Sou YouTube, mete l Piblik oswa Non repètorye, epi kole lyen an ankò.",
       "duplicate": "Videyo sa a sou sit la deja.",
       "title": "Tanpri ekri yon tit.",
@@ -177,9 +177,9 @@
         "title": "Kalandriye",
         "hint": "Ajoute, modifye oswa efase sa k ap fèt chak semèn."
       },
-      "sermons": {
-        "title": "Predikasyon yo",
-        "hint": "Mete yon videyo predikasyon ki sou YouTube."
+      "videos": {
+        "title": "Videyo yo",
+        "hint": "Mete yon videyo ki sou YouTube, Facebook oswa yon lòt sit."
       }
     },
     "back": "Retounen nan paj responsab yo",

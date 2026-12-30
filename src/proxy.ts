@@ -6,7 +6,7 @@ import { supabaseEnv } from "@/lib/supabase/env";
 
 const addLanguage = createMiddleware(routing);
 
-/** Sends /sermons to /ht/sermons or /en/sermons. The API, email links, and files have no language. */
+/** Sends /videos to /ht/videos or /en/videos. The API, email links, and files have no language. */
 function respond(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasNoLanguage = /^\/(api|auth)(\/|$)/.test(pathname) || pathname.includes(".");

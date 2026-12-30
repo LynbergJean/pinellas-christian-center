@@ -5,7 +5,7 @@
  */
 export const menuTabs = [
   { href: "/", label: "home" },
-  { href: "/sermons", label: "sermons" },
+  { href: "/videos", label: "videos" },
   { href: "/events", label: "events" },
   { href: "/staff", label: "staff" },
   { href: "/connect", label: "connect" },
