@@ -6,7 +6,7 @@ import { Icon } from "./icon";
 
 /** The home page's photo links, in order. The first one is the biggest. */
 const tiles = [
-  { href: "/sermons", label: "sermons", photo: photos.sermons },
+  { href: "/videos", label: "videos", photo: photos.sermons },
   { href: "/events", label: "events", photo: photos.events },
   { href: "/connect", label: "connect", photo: photos.connect },
 ] as const;

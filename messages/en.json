@@ -10,7 +10,7 @@
   },
   "nav": {
     "home": "Home",
-    "sermons": "Sermons",
+    "videos": "Videos",
     "events": "Events",
     "staff": "Our Staff",
     "connect": "Connect"
@@ -120,41 +120,42 @@
       "failed": "That didn't work. Please try again."
     }
   },
-  "sermons": {
-    "loading": "Loading the sermons…",
-    "empty": "No sermons yet.",
-    "error": "We can't show the sermons right now. Please try again later.",
-    "onYoutube": "Watch on YouTube"
+  "videos": {
+    "loading": "Loading the videos…",
+    "empty": "No videos yet.",
+    "error": "We can't show the videos right now. Please try again later.",
+    "watchOn": "Watch on {site}"
   },
-  "sermonEditor": {
-    "manage": "Sermons",
-    "new": "Add a sermon",
-    "editTitle": "Change the sermon",
+  "videoEditor": {
+    "manage": "Videos",
+    "new": "Add a video",
+    "editTitle": "Change the video",
     "edit": "Edit",
-    "confirmDelete": "Take this sermon off the website? The video stays on YouTube.",
-    "link": "YouTube link",
-    "linkHint": "In YouTube, open the video, tap Share, then Copy link. Paste it here.",
+    "confirmDelete": "Take this video off the website? It stays where it was posted.",
+    "link": "Video link",
+    "linkHint": "In YouTube or Facebook, open the video, tap Share, then Copy link. Paste it here. On Facebook, the video has to be Public.",
     "looking": "Finding the video…",
     "preview": "The video",
     "title": "Title",
-    "titleHint": "We fill this in from YouTube. You can change it.",
-    "date": "Date of the sermon",
+    "titleHint": "We fill this in for YouTube videos. For other links, please type one.",
+    "date": "Date",
     "publish": "Put it on the website",
     "save": "Save changes",
     "cancel": "Cancel",
     "saving": "Saving…",
-    "done": "Done! The sermon is on the website.",
+    "done": "Done! The video is on the website.",
     "seeOnSite": "See it on the website",
-    "back": "Back to the sermons",
+    "back": "Back to the videos",
     "errors": {
-      "link": "That isn't a link to a YouTube video. Please copy it again.",
+      "link": "That isn't a link to a video. Please copy it again.",
       "unavailable": "We can't show this video. It may be private or deleted. In YouTube, make it Public or Unlisted, then paste the link again.",
       "duplicate": "This video is already on the website.",
       "title": "Please write a title.",
       "date": "Please choose the date.",
       "future": "That date hasn't come yet. Please choose another one.",
       "login": "You've been logged out. Please log in and try again.",
-      "failed": "That didn't work. Please try again."
+      "failed": "That didn't work. Please try again.",
+      "youtubeOnly": "Only YouTube links work right now. Links from other websites are coming soon."
     }
   },
   "leaders": {
@@ -177,9 +178,9 @@
         "title": "Calendar",
         "hint": "Add, change, or delete what's happening each week."
       },
-      "sermons": {
-        "title": "Sermons",
-        "hint": "Add a sermon video from YouTube."
+      "videos": {
+        "title": "Videos",
+        "hint": "Add a video from YouTube, Facebook or another website."
       }
     },
     "back": "Back to the leaders' page",
