@@ -28,7 +28,7 @@ export function SiteFooter() {
             </p>
           )}
         </div>
-        <ul className="grid grid-cols-2 gap-x-10 md:grid-flow-col md:grid-cols-none md:grid-rows-3">
+        <ul className="grid grid-cols-2 gap-x-6 md:gap-x-10 md:grid-flow-col md:grid-cols-none md:grid-rows-2">
           {menuTabs.map(({ href, label }) => (
             <li key={href}>
               <Link href={href} className={linkStyle}>

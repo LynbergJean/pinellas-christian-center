@@ -64,7 +64,7 @@ The database enforces these rules, in `supabase/migrations`. The website's own c
 |---|---|
 | `src/app/[locale]/` | The pages. `layout.tsx` is the frame around all of them |
 | `src/components/` | Header, menu, language button, footer, and the shared pieces under [The look](#the-look) |
-| `src/components/menu-list.ts` | The menu's tabs, in order |
+| `src/components/menu-list.ts` | The menu's tabs, in order, and which pages are hidden |
 | `src/components/auth/` | Login, forgotten password, and log out |
 | `src/components/announcements/` | Showing, writing, and deleting announcements |
 | `src/components/calendar/` | Showing, writing, and deleting calendar events |
@@ -121,6 +121,8 @@ Pages line up with the middle column by themselves. Keep words at the normal tex
 Every page's address starts with its language: `/ht/videos` or `/en/videos`. First-time visitors get the language their device is set to, or Kreyòl if we don't have it. After that, the site remembers what they pick.
 
 **To build a page,** open its file, such as `src/app/[locale]/events/page.tsx`, and replace `<ComingSoon />`.
+
+**To show a hidden page,** delete it from `hiddenPages` in `src/components/menu-list.ts`. Events and Our Staff are hidden until they're built.
 
 **To add wording,** don't type it into the page. Put it in both `messages/en.json` and `messages/ht.json`, then use it by name:
 
