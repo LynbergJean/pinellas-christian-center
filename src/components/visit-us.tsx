@@ -33,7 +33,7 @@ export function VisitUs() {
                   <p className="font-display text-3xl leading-tight font-semibold">{days(day)}</p>
                   <p className="text-lg">{name[locale]}</p>
                 </div>
-                <p className="font-display text-3xl leading-tight font-semibold text-sun">{time}</p>
+                <p className="font-display text-3xl leading-tight font-semibold text-balance text-sun">{time}</p>
               </li>
             ))}
           </ul>

@@ -36,7 +36,14 @@ type ChurchInfo = {
 export const churchInfo: ChurchInfo = {
   address: "1315 9th Ave N, St. Petersburg, FL 33705",
   phone: "(727) 898-2389",
-  serviceTimes: [],
+  serviceTimes: [
+    {
+      day: "sunday",
+      // \u00a0 keeps the dash on the first line when a phone needs two.
+      time: "10:00 AM\u00a0– 1:00 PM",
+      name: { ht: "Sèvis Dimanch", en: "Sunday Service" },
+    },
+  ],
   zelle: null,
 };
 
