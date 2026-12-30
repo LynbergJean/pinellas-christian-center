@@ -2,7 +2,8 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 
 // The table is called "sermons" because sermons were the first videos on the site.
-const COLUMNS = "id, youtube_id, link, title, preached_on";
+// "*" also works before the "link" column is added to the live database.
+const COLUMNS = "*";
 
 /** The 100 newest videos, or null if they can't be loaded. */
 export async function listVideos() {

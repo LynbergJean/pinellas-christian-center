@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isFacebookShareLink, readVideoLink, videoColumns, videoUrl, type VideoSource } from "@/lib/video-links";
 
 /** A key under "videoEditor.errors" in the messages files. */
-export type VideoProblem = "link" | "unavailable" | "duplicate" | "title" | "date" | "future" | "login" | "failed";
+export type VideoProblem = "link" | "youtubeOnly" | "unavailable" | "duplicate" | "title" | "date" | "future" | "login" | "failed";
 
 const videoSchema = z.object({
   link: z.string().max(2000),
@@ -86,11 +86,18 @@ export async function saveVideo(id: string | null, input: VideoInput): Promise<V
     if (!member.isStaff) return "failed";
     const row = { ...videoColumns(await followShareLink(source)), title, preached_on: date };
     const videos = (await createClient()).from("sermons");
-    const { data, error } = await (id ? videos.update(row).eq("id", id) : videos.insert(row)).select("id");
+    const write = (values: typeof row | Omit<typeof row, "link">) =>
+      (id ? videos.update(values).eq("id", id) : videos.insert(values)).select("id");
+    let { data, error } = await write(row);
+    // The database doesn't have the "link" column yet (20261230040000_video_links.sql), so only YouTube works.
+    if (error?.code === "PGRST204") {
+      if (row.link !== null) return "youtubeOnly";
+      ({ data, error } = await write({ youtube_id: row.youtube_id, title, preached_on: date }));
+    }
     if (error?.code === "23505") return "duplicate";
     if (error) throw error;
     // The database skips rows this person may not change, without an error.
-    if (data.length === 0) return "failed";
+    if (!data?.length) return "failed";
   } catch (error) {
     console.error("Could not save the video", error);
     return "failed";

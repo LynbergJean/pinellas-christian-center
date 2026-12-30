@@ -154,7 +154,8 @@
       "date": "Please choose the date.",
       "future": "That date hasn't come yet. Please choose another one.",
       "login": "You've been logged out. Please log in and try again.",
-      "failed": "That didn't work. Please try again."
+      "failed": "That didn't work. Please try again.",
+      "youtubeOnly": "Only YouTube links work right now. Links from other websites are coming soon."
     }
   },
   "leaders": {

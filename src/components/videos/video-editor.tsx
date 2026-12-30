@@ -16,6 +16,7 @@ const LIST_PAGE = "/admin/videos";
 /** Which field each problem is shown under. */
 const fields: Record<VideoProblem, "link" | "title" | "date" | "save"> = {
   link: "link",
+  youtubeOnly: "link",
   unavailable: "link",
   duplicate: "link",
   title: "title",
